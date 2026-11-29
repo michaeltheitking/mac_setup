@@ -97,11 +97,13 @@ Choose **Edit Widgets** and click the remove button on each desktop widget.
 
 Bootstrap uses the Apple silicon build on macOS 13 or later.
 Git includes the [release ZIP](../assets/MichaelsMac-AppleSilicon.zip) in the checkout.
-Run `bash ~/dotfiles/scripts/install-michaels-mac-saver.sh` to retry without running bootstrap again.
+If the final summary reports a screen saver warning, read the earlier screen saver message.
+To retry this step, run `bash ~/dotfiles/scripts/install-michaels-mac-saver.sh` from Terminal on that Mac.
 The installer also accepts the path to another copy of the bundled ZIP.
+If macOS asks for Automation permission, allow Terminal to control System Events.
 
 Check **System Settings → Wallpaper → Screen Saver** for the selected name and preview.
-If System Events cannot select the saver, choose **Custom → Other → Michael's Mac** there.
+If the installer reports that the saver is installed and cannot confirm selection, choose **Custom → Other → Michael's Mac** there.
 Bootstrap checks both battery and AC display sleep settings. It keeps a delay that already starts early enough.
 Otherwise, it uses two minutes, or half the shortest enabled display sleep timer when that timer is two minutes or less.
 To reapply the timing after a power settings change, run `bash ~/dotfiles/scripts/set-screen-saver-delay.sh`.

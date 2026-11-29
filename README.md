@@ -61,8 +61,8 @@ Bootstrap hides widgets on the desktop and in Stage Manager.
 Use [Edit Widgets](docs/operations.md#desktop-widgets) to clear placements that appear when you reveal the desktop.
 
 On Apple silicon, bootstrap installs and selects **Michael's Mac** from the ZIP in the GitHub checkout.
-To retry only the screen saver, run `bash ~/dotfiles/scripts/install-michaels-mac-saver.sh`.
-If macOS asks for Automation permission, allow Terminal to control System Events.
+Check the final summary for a screen saver warning.
+See [screen saver setup and recovery](docs/operations.md#michaels-mac-screen-saver) for the retry command and manual selection.
 
 Bootstrap sets the screen saver to start before the shortest enabled display sleep timer.
 It keeps an existing delay that already starts early enough.

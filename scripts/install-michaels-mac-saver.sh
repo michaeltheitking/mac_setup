@@ -62,9 +62,15 @@ with timeout of 15 seconds
       delay 0.5
     end repeat
     if not (exists (screen saver saverName)) then error "System Events did not find Michael's Mac."
-    if name of current screen saver is not saverName then set current screen saver to screen saver saverName
-    repeat 20 times
+    -- A failed read can occur before a custom saver is selected.
+    try
       if name of current screen saver is saverName then return
+    end try
+    set current screen saver to screen saver saverName
+    repeat 20 times
+      try
+        if name of current screen saver is saverName then return
+      end try
       delay 0.5
     end repeat
     error "System Events did not confirm the screen saver selection."
@@ -74,6 +80,7 @@ APPLESCRIPT
 then
   echo "Michael's Mac screen saver selected."
 else
-  echo "To select it, search System Settings for Screen Saver and choose Michael's Mac." >&2
+  echo "Michael's Mac is installed. macOS did not confirm the selection." >&2
+  echo "In System Settings > Wallpaper > Screen Saver, choose Custom > Other > Michael's Mac." >&2
   exit 1
 fi

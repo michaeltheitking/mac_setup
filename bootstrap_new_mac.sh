@@ -320,9 +320,10 @@ if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" hide-widgets; then
   echo "Clear both Show Widgets checkboxes in System Settings > Desktop & Dock." >&2
 fi
 
-log "Installing the Michael's Mac screen saver"
+log "Installing and selecting the Michael's Mac screen saver"
+screen_saver_setup_failed=0
 if ! bash "$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh"; then
-  echo "To retry the screen saver later, run: bash \"$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh\"" >&2
+  screen_saver_setup_failed=1
 fi
 
 log "Setting screen saver timing"
@@ -333,6 +334,10 @@ fi
 log "Finished"
 echo
 echo "Your Mac is bootstrapped."
+if (( screen_saver_setup_failed )); then
+  echo "Screen saver setup needs attention. See the screen saver message above." >&2
+  echo "To retry the screen saver later, run: bash \"$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh\"" >&2
+fi
 echo "Reminder: restore iStat Menus settings from the exported file in your Documents folder."
 echo "A copy without license or device fields is available at: $DOTFILES_DIR/istat-menus/settings.ismp7"
 echo "Import it through iStat Menus; activate the app separately if required."

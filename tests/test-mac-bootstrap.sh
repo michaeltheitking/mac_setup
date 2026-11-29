@@ -296,6 +296,8 @@ grep -Fq 'Choose Golden Gate in Dark appearance' "$TEST_CASE_DIR/output" || fail
 grep -Fq 'Set the Dock position to Left' "$TEST_CASE_DIR/output" || fail "missing Dock fallback"
 grep -Fq 'Clear both Show Widgets checkboxes' "$TEST_CASE_DIR/output" || fail "missing widget fallback"
 grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "missing screen saver retry instructions"
+awk '/Your Mac is bootstrapped\./ { finished = 1 } /Screen saver setup needs attention/ && finished { found = 1 } END { exit !found }' \
+  "$TEST_CASE_DIR/output" || fail "bootstrap did not report unresolved screen saver setup in its final summary"
 grep -Fq 'Set Start Screen Saver in System Settings' "$TEST_CASE_DIR/output" || fail "missing screen saver timing fallback"
 grep -Fxq 'Your Mac is bootstrapped.' "$TEST_CASE_DIR/output" || fail "missing success after desktop preference failure"
 touch "$TEST_CASE_DIR/automation-allowed" "$TEST_CASE_DIR/finder-write-allowed" "$TEST_CASE_DIR/scroll-write-allowed" \
@@ -303,6 +305,7 @@ touch "$TEST_CASE_DIR/automation-allowed" "$TEST_CASE_DIR/finder-write-allowed" 
   "$TEST_CASE_DIR/desktop-available" "$TEST_CASE_DIR/app-cleanup-available"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "app retry failed"
 ! grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "successful screen saver install reported a failure"
+! grep -Fq 'Screen saver setup needs attention' "$TEST_CASE_DIR/output" || fail "successful screen saver setup reported a warning"
 ! grep -Fq 'To retry preinstalled app cleanup' "$TEST_CASE_DIR/output" || fail "successful app cleanup reported a failure"
 ! grep -Eq 'Choose Golden Gate|Set the Dock position' "$TEST_CASE_DIR/output" || fail "successful desktop setup reported a failure"
 ! grep -Fq 'Clear both Show Widgets checkboxes' "$TEST_CASE_DIR/output" || fail "successful widget setup reported a failure"

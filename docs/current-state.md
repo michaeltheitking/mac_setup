@@ -19,6 +19,11 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: The new Mac installed Michael's Mac and did not select it during bootstrap.
+  The installer now attempts selection when its initial read fails and retries confirmation when macOS returns a temporary error.
+  The bootstrap fixture checks that the final summary reports a failed screen saver step.
+  The original error and the result of a rerun on the new Mac remain unverified.
+
 - 2026-11-29: Mac bootstrap installs the `reminders-menubar` Homebrew cask and prompts you to allow access to Reminders.
   The isolated bootstrap test checks installation and skips the cask on reruns. A live installation and first launch remain unverified.
 
