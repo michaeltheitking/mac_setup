@@ -15,6 +15,19 @@ let files = FileManager.default
 let home = files.homeDirectoryForCurrentUser
 let storage = home.appendingPathComponent("Library/Application Support/mac_setup", isDirectory: true)
 
+func savePreferences(_ preferences: [String: Any], domain: String) throws {
+    let domain = domain as CFString
+    CFPreferencesSetMultiple(preferences as CFDictionary, nil, domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
+    guard CFPreferencesSynchronize(domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost) else {
+        throw SetupError("macOS could not save \(domain) preferences.")
+    }
+    let keys = Array(preferences.keys) as CFArray
+    let saved = CFPreferencesCopyMultiple(keys, domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
+    guard CFEqual(saved, preferences as CFDictionary) else {
+        throw SetupError("macOS did not confirm \(domain) preferences.")
+    }
+}
+
 @MainActor
 func setWallpaper() async throws {
     let screens = NSScreen.screens
@@ -38,15 +51,20 @@ func setWallpaper() async throws {
     }
 
     let workspace = NSWorkspace.shared
+    let imagePath = image.resolvingSymlinksInPath().path
     for screen in screens {
         try workspace.setDesktopImageURL(image, for: screen, options: [
             .imageScaling: NSImageScaling.scaleProportionallyUpOrDown.rawValue,
             .allowClipping: true,
         ])
     }
-    guard screens.allSatisfy({ workspace.desktopImageURL(for: $0)?.standardizedFileURL == image.standardizedFileURL }) else {
-        throw SetupError("macOS did not confirm the wallpaper on every connected display.")
+    for _ in 0..<12 {
+        if screens.allSatisfy({ workspace.desktopImageURL(for: $0)?.resolvingSymlinksInPath().path == imagePath }) {
+            return
+        }
+        try await Task.sleep(for: .milliseconds(250))
     }
+    throw SetupError("macOS did not confirm the wallpaper on every connected display.")
 }
 
 func setDock() throws {
@@ -73,17 +91,8 @@ func setDock() throws {
         throw SetupError("Install \(name) before configuring the Dock.")
     }
 
-    let domain = "com.apple.dock" as CFString
     let preferences: [String: Any] = ["orientation": "left", "persistent-apps": tiles, "show-recents": false]
-    CFPreferencesSetMultiple(preferences as CFDictionary, nil, domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
-    guard CFPreferencesSynchronize(domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost) else {
-        throw SetupError("macOS could not save the Dock preferences.")
-    }
-    let keys = Array(preferences.keys) as CFArray
-    let saved = CFPreferencesCopyMultiple(keys, domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
-    guard CFEqual(saved, preferences as CFDictionary) else {
-        throw SetupError("macOS did not confirm the Dock preferences.")
-    }
+    try savePreferences(preferences, domain: "com.apple.dock")
 
     if !NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.dock").isEmpty {
         let restart = Process()
@@ -95,23 +104,69 @@ func setDock() throws {
     }
 }
 
-do {
-    let setting = CommandLine.arguments.dropFirst().first
-    guard let setting, setting == "wallpaper" || setting == "dock" else {
-        throw SetupError("Usage: swift set-mac-desktop.swift wallpaper|dock")
+func hideDesktopWidgets() throws {
+    guard #available(macOS 14, *) else { return }
+    try savePreferences(["StandardHideWidgets": true, "StageManagerHideWidgets": true], domain: "com.apple.WindowManager")
+}
+
+func removePreinstalledApps() throws {
+    let bundleIDs: Set<String> = [
+        "com.apple.Keynote", "com.apple.Numbers", "com.apple.Pages",
+        "com.apple.iWork.Keynote", "com.apple.iWork.Numbers", "com.apple.iWork.Pages",
+        "com.apple.helpviewer",
+    ]
+    let applications = URL(fileURLWithPath: "/Applications", isDirectory: true)
+    let apps = try files.contentsOfDirectory(at: applications, includingPropertiesForKeys: [.isSymbolicLinkKey], options: .skipsHiddenFiles)
+    var failed: [String] = []
+    for app in apps where app.pathExtension == "app" {
+        let name = app.deletingPathExtension().lastPathComponent
+        guard let values = try? app.resourceValues(forKeys: [.isSymbolicLinkKey]),
+              values.isSymbolicLink == false,
+              let bundleID = Bundle(url: app)?.bundleIdentifier,
+              bundleIDs.contains(bundleID) else { continue }
+        if bundleID == "com.apple.helpviewer" && name != "Tips" { continue }
+
+        do {
+            guard NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty else {
+                throw SetupError("Quit the app and retry.")
+            }
+            try files.trashItem(at: app, resultingItemURL: nil)
+            print("Moved \(name) to Trash.")
+        } catch {
+            failed.append("\(name): \(error.localizedDescription)")
+        }
     }
-    let marker = storage.appendingPathComponent("\(setting)-configured")
+
+    if files.fileExists(atPath: "/System/Applications/Tips.app") {
+        print("Tips is a protected macOS system app. Skipped the system copy.")
+    }
+    guard failed.isEmpty else { throw SetupError(failed.joined(separator: "\n")) }
+}
+
+enum DesktopStep: String {
+    case wallpaper, dock
+    case removeApps = "remove-apps"
+    case hideWidgets = "hide-widgets"
+}
+
+do {
+    guard let argument = CommandLine.arguments.dropFirst().first,
+          let setting = DesktopStep(rawValue: argument) else {
+        throw SetupError("Usage: swift set-mac-desktop.swift wallpaper|dock|remove-apps|hide-widgets")
+    }
+    let marker = storage.appendingPathComponent("\(setting.rawValue)-configured")
     if files.fileExists(atPath: marker.path) {
-        print("Mac \(setting) setup already ran for this user.")
+        print("Mac \(setting.rawValue) setup already ran for this user.")
     } else {
         try files.createDirectory(at: storage, withIntermediateDirectories: true)
-        if setting == "wallpaper" {
-            try await setWallpaper()
-        } else {
-            try setDock()
+        switch setting {
+        case .wallpaper: try await setWallpaper()
+        case .dock: try setDock()
+        case .removeApps: try removePreinstalledApps()
+        case .hideWidgets: try hideDesktopWidgets()
         }
         try Data().write(to: marker, options: .atomic)
-        print("Mac \(setting) setup complete.")
+        print("Mac \(setting.rawValue) setup complete.")
     }
 } catch {
     FileHandle.standardError.write(Data("\(error.localizedDescription)\n".utf8))

@@ -19,10 +19,19 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: Mac bootstrap moves Keynote, Numbers, Pages, and removable Tips to Trash after final verification.
+  The macOS 27.2.1 host has Tips under `/System/Applications`. The cleanup skips that system copy.
+  Isolated checks cover current and older iWork bundles, unrelated apps, protected Tips, and retry after an individual failure.
+
+- 2026-11-29: Mac bootstrap hides desktop widgets in standard use and in Stage Manager on macOS 14 or later.
+  The bootstrap fixture checks the setting order, manual fallback, and reminder for removing saved placements.
+  A temporary preference domain confirmed both values and the one-time setup marker.
+
 - 2026-11-29: New-Mac bootstrap applies a Golden Gate Dark still and sets a left-side Dock with five pinned apps.
   The bootstrap fixture checks execution order and manual fallbacks. Swift type-checking passes on macOS 27.2.1.
   Isolated checks produced a 4480 × 3088 image from Apple and confirmed the Dock preferences and pin order.
-  The live desktop was locked during verification.
+  A temporary live test confirmed the wallpaper selection and left Dock in System Settings after the Mac was unlocked.
+  The test restored Sequoia Light across all Spaces and the original Dock position, pin order, and recent-app setting.
 
 - 2026-11-26: System Settings showed a two-minute screen saver delay on the Mini. Display sleep remains five minutes.
   This supersedes the earlier twenty-minute delay below. Bootstrap checks the shortest enabled display sleep timer.

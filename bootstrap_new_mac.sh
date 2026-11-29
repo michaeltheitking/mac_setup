@@ -273,6 +273,11 @@ if [ "$app_install_status" != 0 ]; then
   exit 1
 fi
 
+log "Removing selected preinstalled apps"
+if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" remove-apps; then
+  echo "To retry preinstalled app cleanup, run: swift \"$DOTFILES_DIR/scripts/set-mac-desktop.swift\" remove-apps" >&2
+fi
+
 log "Enabling macOS Dark Mode"
 if osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true' >/dev/null; then
   echo "Dark Mode enabled."
@@ -297,6 +302,11 @@ if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" dock; then
   echo "Set the Dock position to Left in System Settings > Desktop & Dock and pin the apps from the README." >&2
 fi
 
+log "Hiding desktop widgets"
+if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" hide-widgets; then
+  echo "Clear both Show Widgets checkboxes in System Settings > Desktop & Dock." >&2
+fi
+
 log "Installing the Michael's Mac screen saver"
 if ! bash "$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh"; then
   echo "To retry the screen saver later, run: bash \"$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh\"" >&2
@@ -315,6 +325,7 @@ echo "A copy without license or device fields is available at: $DOTFILES_DIR/ist
 echo "Import it through iStat Menus; activate the app separately if required."
 echo "Reminder: Activate Bartender with the license key from your password manager."
 echo "Reminder: Open Fantastical and activate it."
+echo "To remove desktop widgets that reappear, Control-click the wallpaper, choose Edit Widgets, and remove each widget."
 echo "Restore other app settings with: $DOTFILES_DIR/docs/manual-settings.md"
 echo "Repo remote is now:"
 git -C "$DOTFILES_DIR" remote -v || true

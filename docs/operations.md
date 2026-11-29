@@ -42,6 +42,18 @@ SSH-selected machines retain active-config, trust, and authentication checks.
 Authentication needs network access. Treat transport failures separately from credential failures.
 Use [GitHub setup and recovery](github-authentication.md) on future machines.
 
+## Preinstalled Mac apps
+
+After verification, bootstrap moves installed copies of Keynote, Numbers, Pages, and removable Tips from `/Applications` to Trash.
+It skips the macOS copy of Tips in `/System/Applications`.
+The cleanup runs once per user after a successful pass. If an app is open, quit it before you retry.
+
+```sh
+swift ~/dotfiles/scripts/set-mac-desktop.swift remove-apps
+```
+
+To restore an app, open Trash in Finder, select the app, and choose **File → Put Back**.
+
 ## Mac wallpaper and Dock
 
 Run bootstrap in your signed-in desktop session. The wallpaper step reads the dark image from Apple's Golden Gate video.
@@ -57,6 +69,15 @@ swift ~/dotfiles/scripts/set-mac-desktop.swift dock
 
 Check **System Settings → Wallpaper** for Golden Gate Dark. Check the left edge of the desktop for the Dock and app order.
 Each successful step records completion in `~/Library/Application Support/mac_setup/`. Later bootstrap runs skip that step.
+
+## Desktop widgets
+
+On macOS 14 or later, bootstrap turns off the **On Desktop** and **In Stage Manager** widget settings.
+To retry, run `swift ~/dotfiles/scripts/set-mac-desktop.swift hide-widgets`.
+Check both **Show Widgets** boxes under **System Settings → Desktop & Dock**.
+
+macOS can still show saved widgets when you reveal the desktop. To clear those placements, Control-click the wallpaper.
+Choose **Edit Widgets** and click the remove button on each desktop widget.
 
 ## Michael's Mac screen saver
 

@@ -37,6 +37,9 @@ you intentionally use another location.
 If an app fails to install, review the error and run the same block again.
 For sign-in problems, see [GitHub setup and recovery](docs/github-authentication.md).
 
+Bootstrap moves Keynote, Numbers, Pages, and any removable copy of Tips to Trash.
+It skips the protected macOS copy of Tips. See [app cleanup and recovery](docs/operations.md#preinstalled-mac-apps).
+
 Bootstrap enables Dark Mode after verification. If macOS prompts for permission,
 allow Terminal to control System Events. If the change fails, choose **System Settings → Appearance → Dark**.
 
@@ -47,6 +50,9 @@ Bootstrap uses a still image from Apple's Golden Gate Dark wallpaper on connecte
 It puts the Dock on the left and pins Microsoft Edge Beta, Messages, ChatGPT, Ghostty, and Claude in that order.
 After each setting succeeds, reruns preserve later changes to that setting.
 See [desktop setup and recovery](docs/operations.md#mac-wallpaper-and-dock) to retry either step.
+
+Bootstrap hides widgets on the desktop and in Stage Manager.
+Use [Edit Widgets](docs/operations.md#desktop-widgets) to clear placements that appear when you reveal the desktop.
 
 On Apple silicon, bootstrap installs and selects **Michael's Mac** from the ZIP in the GitHub checkout.
 To retry only the screen saver, run `bash ~/dotfiles/scripts/install-michaels-mac-saver.sh`.
