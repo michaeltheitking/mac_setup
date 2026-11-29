@@ -42,6 +42,22 @@ SSH-selected machines retain active-config, trust, and authentication checks.
 Authentication needs network access. Treat transport failures separately from credential failures.
 Use [GitHub setup and recovery](github-authentication.md) on future machines.
 
+## Mac wallpaper and Dock
+
+Run bootstrap in your signed-in desktop session. The wallpaper step reads the dark image from Apple's Golden Gate video.
+It saves the still image in `~/Library/Application Support/mac_setup/` and applies it to connected displays.
+The Dock step pins the five apps in the [new Mac walkthrough](../README.md#new-mac) and hides recent app suggestions.
+
+If a step fails, run its command from Terminal after you restore internet access or install a missing Dock app.
+
+```sh
+swift ~/dotfiles/scripts/set-mac-desktop.swift wallpaper
+swift ~/dotfiles/scripts/set-mac-desktop.swift dock
+```
+
+Check **System Settings → Wallpaper** for Golden Gate Dark. Check the left edge of the desktop for the Dock and app order.
+Each successful step records completion in `~/Library/Application Support/mac_setup/`. Later bootstrap runs skip that step.
+
 ## Michael's Mac screen saver
 
 Bootstrap uses the Apple silicon build on macOS 13 or later.

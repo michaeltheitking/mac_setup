@@ -19,6 +19,11 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: New-Mac bootstrap applies a Golden Gate Dark still and sets a left-side Dock with five pinned apps.
+  The bootstrap fixture checks execution order and manual fallbacks. Swift type-checking passes on macOS 27.2.1.
+  Isolated checks produced a 4480 × 3088 image from Apple and confirmed the Dock preferences and pin order.
+  The live desktop was locked during verification.
+
 - 2026-11-26: System Settings showed a two-minute screen saver delay on the Mini. Display sleep remains five minutes.
   This supersedes the earlier twenty-minute delay below. Bootstrap checks the shortest enabled display sleep timer.
 

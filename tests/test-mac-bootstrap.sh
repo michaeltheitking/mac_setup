@@ -29,7 +29,7 @@ echo checkout-bootstrap >> "$EVENTS"
 STUB
 for file in setup.sh setup_common.sh setup_macos.sh verify.sh .zshrc .tmux.conf .p10k.zsh .gitignore_global \
   scripts/macos-apps.sh scripts/github-auth.sh scripts/install-michaels-mac-saver.sh \
-  scripts/set-screen-saver-delay.sh \
+  scripts/set-screen-saver-delay.sh scripts/set-mac-desktop.swift \
   assets/MichaelsMac-AppleSilicon.zip claude/remove-bartender-hooks.sh \
   claude/settings.json claude/statusline-command.sh ssh/config ssh/github-known-hosts \
   ghostty/config.ghostty codex/AGENTS.md; do
@@ -218,6 +218,14 @@ run_app_phase() (
     echo finder-columns >> "$EVENTS"
     [ -f "$TEST_CASE_DIR/finder-write-allowed" ]
   }
+  swift() {
+    [ "$#" = 2 ] && [ "$1" = "$DOTFILES_DIR/scripts/set-mac-desktop.swift" ] || exit 9
+    case "$2" in
+      wallpaper|dock) echo "$2" >> "$EVENTS" ;;
+      *) exit 9 ;;
+    esac
+    [ -f "$TEST_CASE_DIR/desktop-available" ]
+  }
   brew() {
     case "$1 $2" in
       "list --cask") [ -f "$TEST_CASE_DIR/installed/$3" ] ;;
@@ -238,20 +246,25 @@ grep -Fq 'App installation failed: linear' "$TEST_CASE_DIR/output" || fail "miss
 grep -qx 'verify full' "$EVENTS" || fail "app failure skipped final verification"
 ! grep -qx dark-mode "$EVENTS" || fail "failed bootstrap changed appearance"
 ! grep -qx finder-columns "$EVENTS" || fail "failed bootstrap changed Finder"
+! grep -Eq '^(wallpaper|dock)$' "$EVENTS" || fail "failed bootstrap changed wallpaper or Dock"
 ! grep -qx screen-saver "$EVENTS" || fail "failed bootstrap installed the screen saver"
 ! grep -qx screen-saver-timing "$EVENTS" || fail "failed bootstrap changed the screen saver delay"
 touch "$TEST_CASE_DIR/retry"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "desktop setup failure blocked bootstrap"
-[ "$(tail -5 "$EVENTS")" = $'verify full\ndark-mode\nfinder-columns\nscreen-saver\nscreen-saver-timing' ] || fail "desktop setup did not run after final verification"
+[ "$(tail -7 "$EVENTS")" = $'verify full\ndark-mode\nfinder-columns\nwallpaper\ndock\nscreen-saver\nscreen-saver-timing' ] || fail "desktop setup did not run after final verification"
 grep -Fq 'System Settings > Appearance > Dark' "$TEST_CASE_DIR/output" || fail "missing Dark Mode fallback"
 grep -Fq 'View > as Columns' "$TEST_CASE_DIR/output" || fail "missing Finder fallback"
+grep -Fq 'Choose Golden Gate in Dark appearance' "$TEST_CASE_DIR/output" || fail "missing wallpaper fallback"
+grep -Fq 'Set the Dock position to Left' "$TEST_CASE_DIR/output" || fail "missing Dock fallback"
 grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "missing screen saver retry instructions"
 grep -Fq 'Set Start Screen Saver in System Settings' "$TEST_CASE_DIR/output" || fail "missing screen saver timing fallback"
 grep -Fxq 'Your Mac is bootstrapped.' "$TEST_CASE_DIR/output" || fail "missing success after desktop preference failure"
 touch "$TEST_CASE_DIR/automation-allowed" "$TEST_CASE_DIR/finder-write-allowed" \
-  "$TEST_CASE_DIR/screen-saver-archive-available" "$TEST_CASE_DIR/power-settings-available"
+  "$TEST_CASE_DIR/screen-saver-archive-available" "$TEST_CASE_DIR/power-settings-available" \
+  "$TEST_CASE_DIR/desktop-available"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "app retry failed"
 ! grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "successful screen saver install reported a failure"
+! grep -Eq 'Choose Golden Gate|Set the Dock position' "$TEST_CASE_DIR/output" || fail "successful desktop setup reported a failure"
 grep -Fxq 'Dark Mode enabled.' "$TEST_CASE_DIR/output" || fail "missing Dark Mode success"
 grep -Fxq 'Finder Column View saved as the default.' "$TEST_CASE_DIR/output" || fail "missing Finder success"
 grep -Fxq 'Reminder: Activate Bartender with the license key from your password manager.' "$TEST_CASE_DIR/output" || fail "missing Bartender activation reminder"

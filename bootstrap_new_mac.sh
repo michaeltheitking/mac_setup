@@ -143,6 +143,7 @@ fi
 
 required_files=(bootstrap_new_mac.sh setup.sh setup_macos.sh setup_common.sh verify.sh
   scripts/github-auth.sh scripts/macos-apps.sh scripts/install-michaels-mac-saver.sh scripts/set-screen-saver-delay.sh
+  scripts/set-mac-desktop.swift
   assets/MichaelsMac-AppleSilicon.zip claude/remove-bartender-hooks.sh
   .zshrc .p10k.zsh .tmux.conf .gitignore_global ssh/config ssh/github-known-hosts
   ghostty/config.ghostty codex/AGENTS.md claude/settings.json claude/statusline-command.sh)
@@ -284,6 +285,16 @@ if defaults write com.apple.finder FXPreferredViewStyle -string clmv; then
   echo "Finder Column View saved as the default."
 else
   echo "Could not save the Finder default. In Finder, choose View > as Columns." >&2
+fi
+
+log "Setting the Golden Gate Dark wallpaper"
+if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" wallpaper; then
+  echo "Choose Golden Gate in Dark appearance in System Settings > Wallpaper." >&2
+fi
+
+log "Setting the left-side Dock"
+if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" dock; then
+  echo "Set the Dock position to Left in System Settings > Desktop & Dock and pin the apps from the README." >&2
 fi
 
 log "Installing the Michael's Mac screen saver"

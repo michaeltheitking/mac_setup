@@ -43,6 +43,11 @@ allow Terminal to control System Events. If the change fails, choose **System Se
 Bootstrap also saves Column View as the Finder default. Finder reads it when it next starts.
 Folders with a saved view can still open in that view.
 
+Bootstrap uses a still image from Apple's Golden Gate Dark wallpaper on connected displays.
+It puts the Dock on the left and pins Microsoft Edge Beta, Messages, ChatGPT, Ghostty, and Claude in that order.
+After each setting succeeds, reruns preserve later changes to that setting.
+See [desktop setup and recovery](docs/operations.md#mac-wallpaper-and-dock) to retry either step.
+
 On Apple silicon, bootstrap installs and selects **Michael's Mac** from the ZIP in the GitHub checkout.
 To retry only the screen saver, run `bash ~/dotfiles/scripts/install-michaels-mac-saver.sh`.
 If macOS asks for Automation permission, allow Terminal to control System Events.
