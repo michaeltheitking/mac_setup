@@ -19,6 +19,11 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: A new MacBook Pro stopped at verification with a missing OneDrive bundle.
+  Homebrew's Office cask version `16.115.26112215` excludes OneDrive. Bootstrap now installs the standalone cask when the bundle is missing.
+  This supersedes the October 9 package assumption below. Bootstrap also skips Homebrew's routine package confirmations.
+  Isolated tests verify the install and existing-bundle paths. A new-Mac rerun remains pending.
+
 - 2026-11-29: Mac bootstrap turns off Natural scrolling after final verification.
   The bootstrap fixture checks the saved preference and the fallback if the write fails.
   A live scrolling test on the new MacBook Pro remains pending.

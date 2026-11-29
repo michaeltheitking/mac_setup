@@ -34,7 +34,16 @@ On macOS, bootstrap checks the checkout and link destinations before installing 
 It runs `./verify.sh --core` after GitHub setup and before desktop apps.
 Full verification also checks Codex CLI, Linear, Screens 5, and the three Microsoft application bundles.
 The core checks include `aws`, `pngpaste`, `btop`, and `fastfetch`.
-Office supplies OneDrive; do not install the conflicting standalone OneDrive cask alongside Office.
+The current `microsoft-office` cask excludes OneDrive. Bootstrap installs `onedrive` if its app bundle is missing.
+If an older bootstrap stops at the OneDrive check on Apple silicon, run these commands to install OneDrive and complete setup.
+
+```sh
+HOMEBREW_NO_ASK=1 /opt/homebrew/bin/brew install --cask --adopt onedrive &&
+  HOMEBREW_NO_ASK=1 /bin/bash "$HOME/dotfiles/bootstrap_new_mac.sh"
+```
+
+If Homebrew already records the `onedrive` cask but its app is missing, use `brew reinstall --cask onedrive` before rerunning bootstrap.
+
 Bootstrap exits unsuccessfully when final verification fails. A missing Mac verifier also prevents success.
 Verification checks Git's global ignore-file setting and the selected GitHub transport.
 HTTPS uses the expected API account, `gh` credential helper, and a private Git read.

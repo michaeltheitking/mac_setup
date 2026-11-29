@@ -15,6 +15,7 @@ GIT_NAME="michael"
 GIT_EMAIL="mk@michael-king.com"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 export DOTFILES_DIR
+export HOMEBREW_NO_ASK=1
 
 BREW_CASKS=(
   1password
@@ -34,6 +35,7 @@ BREW_CASKS=(
   microsoft-office
   notion
   nvidia-geforce-now
+  onedrive
   openlogi
   protonvpn
   raindropio
@@ -223,7 +225,9 @@ log "Verifying terminal and GitHub setup"
 log "Installing GUI apps"
 failed_apps=()
 for cask in "${BREW_CASKS[@]}"; do
-  if brew list --cask "$cask" >/dev/null 2>&1; then
+  if [ "$cask" = onedrive ] && mac_app_present OneDrive; then
+    echo "Already installed: OneDrive"
+  elif brew list --cask "$cask" >/dev/null 2>&1; then
     echo "Already installed: $cask"
   elif ! brew install --cask --adopt "$cask"; then
     failed_apps+=("$cask")

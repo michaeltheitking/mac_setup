@@ -183,9 +183,14 @@ if run_preflight; then fail "broken target symlink incorrectly passed"; fi
 new_case app-retry
 mkdir -p "$DOTFILES_DIR/scripts" "$TEST_CASE_DIR/installed"
 sed -n '/^log "Verifying terminal and GitHub setup"/,$p' "$REPO_DIR/bootstrap_new_mac.sh" > "$TEST_CASE_DIR/app-phase"
+sed -n '/^export HOMEBREW_NO_ASK=/p; /^BREW_CASKS=(/,/^)/p' "$REPO_DIR/bootstrap_new_mac.sh" > "$TEST_CASE_DIR/app-config"
 cat > "$DOTFILES_DIR/verify.sh" <<'STUB'
 #!/bin/bash
 echo "verify ${1:-full}" >> "$EVENTS"
+if [ "${1:-full}" = full ] && [ ! -f "$TEST_CASE_DIR/installed/onedrive-app" ]; then
+  echo 'FAIL OneDrive application bundle missing' >&2
+  exit 1
+fi
 STUB
 chmod +x "$DOTFILES_DIR/verify.sh"
 cat > "$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh" <<'STUB'
@@ -198,10 +203,17 @@ echo screen-saver-timing >> "$EVENTS"
 STUB
 run_app_phase() (
   set -eu
-  BREW_CASKS=(linear ghostty zed)
+  unset HOMEBREW_NO_ASK
+  source "$TEST_CASE_DIR/app-config"
   log() { :; }
   have_cmd() { [ "$1" = mas ]; }
-  mac_app_present() { [ -f "$TEST_CASE_DIR/installed/screens" ]; }
+  mac_app_present() {
+    case "$1" in
+      OneDrive) [ -f "$TEST_CASE_DIR/installed/onedrive-app" ] ;;
+      'Screens 5') [ -f "$TEST_CASE_DIR/installed/screens" ] ;;
+      *) exit 9 ;;
+    esac
+  }
   mas() {
     [ "$*" = 'get 1663047912' ] || exit 9
     echo screens >> "$EVENTS"
@@ -246,9 +258,14 @@ run_app_phase() (
       "list --cask") [ -f "$TEST_CASE_DIR/installed/$3" ] ;;
       "install --cask")
         [ "$3" = --adopt ] || exit 9
+        if [ "${HOMEBREW_NO_ASK:-}" != 1 ]; then
+          echo 'Homebrew asked for approval to install' >&2
+          return 1
+        fi
         echo "install $4" >> "$EVENTS"
         [ "$4" != linear ] || [ -f "$TEST_CASE_DIR/retry" ] || return 1
         touch "$TEST_CASE_DIR/installed/$4"
+        if [ "$4" = onedrive ]; then touch "$TEST_CASE_DIR/installed/onedrive-app"; fi
         ;;
       *) exit 9 ;;
     esac
@@ -256,9 +273,11 @@ run_app_phase() (
   source "$TEST_CASE_DIR/app-phase"
 )
 if run_app_phase > "$TEST_CASE_DIR/output" 2>&1; then fail "failed cask reported success"; fi
+! grep -Fq 'Homebrew asked for approval to install' "$TEST_CASE_DIR/output" || fail "bootstrap left routine Homebrew confirmations enabled"
 grep -Fq 'App installation failed: linear' "$TEST_CASE_DIR/output" || fail "missing app failure summary"
 [ "$(head -1 "$EVENTS")" = 'verify --core' ] || fail "apps ran before core verification"
 grep -qx 'verify full' "$EVENTS" || fail "app failure skipped final verification"
+! grep -Fq 'OneDrive application bundle missing' "$TEST_CASE_DIR/output" || fail "bootstrap reached verification without OneDrive"
 ! grep -qx remove-apps "$EVENTS" || fail "failed bootstrap removed preinstalled apps"
 ! grep -qx dark-mode "$EVENTS" || fail "failed bootstrap changed appearance"
 ! grep -qx finder-columns "$EVENTS" || fail "failed bootstrap changed Finder"
@@ -295,9 +314,12 @@ grep -qx 0 "$TEST_CASE_DIR/scroll-direction" || fail "bootstrap did not save sta
 grep -Fxq 'Reminder: Activate Bartender with the license key from your password manager.' "$TEST_CASE_DIR/output" || fail "missing Bartender activation reminder"
 grep -Fxq 'Reminder: Open Fantastical and activate it.' "$TEST_CASE_DIR/output" || fail "missing Fantastical activation reminder"
 [ "$(grep -cx 'install linear' "$EVENTS")" = 2 ] || fail "failed cask was not retried"
-for event in 'install ghostty' 'install zed' screens; do
+for event in 'install ghostty' 'install onedrive' 'install zed' screens; do
   [ "$(grep -cx "$event" "$EVENTS")" = 1 ] || fail "missing or repeated install: $event"
 done
+rm "$TEST_CASE_DIR/installed/onedrive"
+run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "existing OneDrive bundle failed verification"
+[ "$(grep -cx 'install onedrive' "$EVENTS")" = 1 ] || fail "bootstrap replaced an existing OneDrive bundle"
 
 new_case screen-saver-timing
 run_timing() {

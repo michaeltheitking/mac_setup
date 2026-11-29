@@ -73,7 +73,7 @@ Skip an ADR for routine package additions, formatting, or one-off fixes. When a 
 - Check the checkout and link conflicts before package installation. Verify terminal and GitHub setup before desktop apps.
 - Continue after individual app installation failures. Report all failures and return a failure status.
 - Install Screens 5 through the Mac App Store. Use `mas` when the bundle is missing.
-- Keep OneDrive supplied by `microsoft-office`; its standalone cask conflicts with Office. Verification checks its application bundle.
+- Install OneDrive through the `onedrive` cask when its app bundle is missing. `microsoft-office` excludes OneDrive. Verification checks the app bundle.
 - Keep final verification mandatory. Never print bootstrap success after a failed or unavailable verifier.
 - Keep the Mac bootstrap runnable before Git exists. Check developer-tool Git before the first clone.
 - Preserve existing clone targets. Never replace a non-Git directory during bootstrap.

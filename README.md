@@ -37,6 +37,8 @@ you intentionally use another location.
 If an app fails to install, review the error and run the same block again.
 For sign-in problems, see [GitHub setup and recovery](docs/github-authentication.md).
 
+Bootstrap skips routine Homebrew package confirmations. Respond to sign-in, administrator password, and macOS permission prompts as needed.
+
 Bootstrap moves Keynote, Numbers, Pages, and any removable copy of Tips to Trash.
 It skips the protected macOS copy of Tips. See [app cleanup and recovery](docs/operations.md#preinstalled-mac-apps).
 
@@ -123,7 +125,7 @@ The bootstrap installs these Homebrew casks:
 1password, bartender, chatgpt, claude, codex,
 cursor, fantastical, font-jetbrains-mono-nerd-font, font-meslo-lg-nerd-font,
 ghostty, grandperspective, istat-menus, linear, microsoft-edge@beta, microsoft-office, notion,
-nvidia-geforce-now, openlogi, protonvpn, raindropio, raycast, saffsanity/sill/sill, spotify,
+nvidia-geforce-now, onedrive, openlogi, protonvpn, raindropio, raycast, saffsanity/sill/sill, spotify,
 tailscale-app, todoist-app, vlc, windows-app, zed
 ```
 
@@ -140,10 +142,10 @@ If Screens 5 is missing, bootstrap installs the Homebrew formula `mas` as needed
 Sign in to the App Store if prompted. Restore an existing Screens purchase inside the app if needed.
 Existing tools and applications are skipped. Dropbox and Zoom are not installed.
 The optional `dbox()` shell helper remains available for a manually installed Dropbox.
-Microsoft Office supplies OneDrive. The standalone `onedrive` cask conflicts with Office and is not installed separately.
+Bootstrap installs the `onedrive` cask when the OneDrive application bundle is missing. It reuses an existing bundle.
 Full verification checks the AWS and Codex commands and the Edge Beta, Windows App, OneDrive, Linear, and Screens 5 bundles.
 If Homebrew lists an installed cask whose app is missing, reinstall that cask (for example, `brew reinstall --cask linear`).
-Microsoft Office supplies the OneDrive bundle. Run `./verify.sh` after the repair.
+For the OneDrive recovery commands, see [app verification and recovery](docs/operations.md#recovery-and-verification).
 
 [Sill for Mac](https://getsill.app/download.html) streams Mac windows to an iPhone or iPad.
 Its official `saffsanity/sill/sill` cask installs the vendor's DMG with SHA-256 verification
