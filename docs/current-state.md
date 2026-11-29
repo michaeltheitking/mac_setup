@@ -21,7 +21,7 @@ Use separate development checkouts. Do not install production schedules merely b
 
 - 2026-11-29: Mac bootstrap installs 1Password after Homebrew and prompts for sign-in while setup continues.
   It installs `ripgrep`, checks for `rg`, and lists failed desktop setup steps with recovery instructions at the end.
-  The manual guide includes a first-login checklist for 1Password, OneDrive, Screens over Tailscale, and Time Machine.
+  The manual guide includes a first-login checklist for 1Password, OneDrive, and Screens over Tailscale.
   Isolated tests cover install order, retries, package checks, and the desktop summary. Live sign-in and first-login checks remain unverified.
 
 - 2026-11-29: The macOS login hook uses the bundled Fastfetch config for its Apple logo and fixed list of stats.
