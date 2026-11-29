@@ -18,7 +18,6 @@ export DOTFILES_DIR
 export HOMEBREW_NO_ASK=1
 
 BREW_CASKS=(
-  1password
   bartender
   chatgpt
   claude
@@ -56,6 +55,7 @@ BREW_FORMULAS=(
   gh
   node
   jq
+  ripgrep
   pngpaste
   ruff
   prettier
@@ -189,6 +189,15 @@ fi
 log "Updating Homebrew"
 brew update
 
+log "Installing 1Password"
+failed_apps=()
+if mac_app_present 1Password || { brew install --cask --adopt 1password && mac_app_present 1Password; }; then
+  echo "Open 1Password and sign in while setup continues."
+else
+  failed_apps+=(1password)
+  echo "1Password is unavailable. If Homebrew lists the cask, run brew reinstall --cask 1password before retrying bootstrap." >&2
+fi
+
 log "Installing CLI packages"
 for formula in "${BREW_FORMULAS[@]}"; do
   if brew list --formula "$formula" >/dev/null 2>&1; then
@@ -224,7 +233,6 @@ log "Verifying terminal and GitHub setup"
 "$DOTFILES_DIR/verify.sh" --core
 
 log "Installing GUI apps"
-failed_apps=()
 for cask in "${BREW_CASKS[@]}"; do
   if [ "$cask" = onedrive ] && mac_app_present OneDrive; then
     echo "Already installed: OneDrive"
@@ -278,23 +286,24 @@ if [ "$app_install_status" != 0 ]; then
   exit 1
 fi
 
+desktop_followups=()
 log "Removing selected preinstalled apps"
 if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" remove-apps; then
-  echo "To retry preinstalled app cleanup, run: swift \"$DOTFILES_DIR/scripts/set-mac-desktop.swift\" remove-apps" >&2
+  desktop_followups+=("To retry preinstalled app cleanup, run swift \"$DOTFILES_DIR/scripts/set-mac-desktop.swift\" remove-apps")
 fi
 
 log "Enabling macOS Dark Mode"
 if osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true' >/dev/null; then
   echo "Dark Mode enabled."
 else
-  echo "Could not enable Dark Mode. Choose System Settings > Appearance > Dark." >&2
+  desktop_followups+=("Dark Mode. Choose System Settings > Appearance > Dark.")
 fi
 
 log "Setting Finder to Column View"
 if defaults write com.apple.finder FXPreferredViewStyle -string clmv; then
   echo "Finder Column View saved as the default."
 else
-  echo "Could not save the Finder default. In Finder, choose View > as Columns." >&2
+  desktop_followups+=("Finder Column View. In Finder, choose View > as Columns.")
 fi
 
 log "Setting standard scrolling"
@@ -302,41 +311,40 @@ if defaults write -g com.apple.swipescrolldirection -bool false &&
    [ "$(defaults read -g com.apple.swipescrolldirection)" = 0 ]; then
   echo "Natural scrolling is off."
 else
-  echo "Turn off Natural scrolling in System Settings > Trackpad > Scroll & Zoom or in Mouse settings." >&2
+  desktop_followups+=("Turn off Natural scrolling in System Settings > Trackpad > Scroll & Zoom or in Mouse settings.")
 fi
 
 log "Setting the Golden Gate Dark wallpaper"
 if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" wallpaper; then
-  echo "Choose Golden Gate in Dark appearance in System Settings > Wallpaper." >&2
+  desktop_followups+=("Choose Golden Gate in Dark appearance in System Settings > Wallpaper.")
 fi
 
 log "Setting the left-side Dock"
 if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" dock; then
-  echo "Set the Dock position to Left in System Settings > Desktop & Dock and pin the apps from the README." >&2
+  desktop_followups+=("Set the Dock position to Left in System Settings > Desktop & Dock and pin the apps from the README.")
 fi
 
 log "Hiding desktop widgets"
 if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" hide-widgets; then
-  echo "Clear both Show Widgets checkboxes in System Settings > Desktop & Dock." >&2
+  desktop_followups+=("Clear both Show Widgets checkboxes in System Settings > Desktop & Dock.")
 fi
 
 log "Installing and selecting the Michael's Mac screen saver"
-screen_saver_setup_failed=0
 if ! bash "$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh"; then
-  screen_saver_setup_failed=1
+  desktop_followups+=("To retry the screen saver later, run bash \"$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh\"")
 fi
 
 log "Setting screen saver timing"
 if ! bash "$DOTFILES_DIR/scripts/set-screen-saver-delay.sh"; then
-  echo "Set Start Screen Saver in System Settings to a time before the display sleeps." >&2
+  desktop_followups+=("Set Start Screen Saver in System Settings to a time before the display sleeps.")
 fi
 
 log "Finished"
 echo
 echo "Your Mac is bootstrapped."
-if (( screen_saver_setup_failed )); then
-  echo "Screen saver setup needs attention. See the screen saver message above." >&2
-  echo "To retry the screen saver later, run: bash \"$DOTFILES_DIR/scripts/install-michaels-mac-saver.sh\"" >&2
+if [ "${#desktop_followups[@]}" -gt 0 ]; then
+  echo "Desktop setup needs attention." >&2
+  printf '  - %s\n' "${desktop_followups[@]}" >&2
 fi
 echo "Reminder: restore iStat Menus settings from the exported file in your Documents folder."
 echo "A copy without license or device fields is available at: $DOTFILES_DIR/istat-menus/settings.ismp7"
@@ -348,6 +356,6 @@ echo "Bartender settings file: $DOTFILES_DIR/bartender/settings.bartenderconfig"
 echo "Reminder: Open Fantastical and activate it."
 echo "Reminder: Open Reminders MenuBar and allow access to Reminders."
 echo "To remove desktop widgets that reappear, Control-click the wallpaper, choose Edit Widgets, and remove each widget."
-echo "Restore other app settings with: $DOTFILES_DIR/docs/manual-settings.md"
+echo "First-login checklist and app settings: $DOTFILES_DIR/docs/manual-settings.md"
 echo "Repo remote is now:"
 git -C "$DOTFILES_DIR" remote -v || true

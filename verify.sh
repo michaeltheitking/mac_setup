@@ -127,6 +127,7 @@ if [ "$PLATFORM" = "macos" ]; then
   check_cmd node  "npm-based Claude Code install"
   check_cmd brew  "Homebrew package management"
   check_cmd aws   "website deployment"
+  check_cmd rg    "repository search"
   check_cmd pngpaste "clip() clipboard-image helper"
   check_cmd btop "system monitoring"
   check_cmd fastfetch "shell system summary"
@@ -135,7 +136,7 @@ if [ "$PLATFORM" = "macos" ]; then
     source "$DOTFILES_DIR/scripts/macos-apps.sh" || exit 1
     section "Required Mac apps"
     check_cmd codex "Codex CLI"
-    for app in "Microsoft Edge Beta" "Windows App" OneDrive Linear "Screens 5"; do
+    for app in 1Password "Microsoft Edge Beta" "Windows App" OneDrive Linear "Screens 5"; do
       if mac_app_present "$app"; then
         tag_ok "$app application bundle exists (account setup remains manual)"
       else

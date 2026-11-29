@@ -30,9 +30,11 @@ you intentionally use another location.
    ```
 
 2. **Follow the prompts.** If macOS opens the Command Line Tools installer, finish it and run the same block again.
+   Open 1Password when bootstrap installs it. Sign in while setup continues.
    When GitHub CLI shows a code, authorize it in your browser with the `michaeltheitking` passkey.
 
-3. **Restore your settings.** Wait for `Your Mac is bootstrapped.` Then follow the [settings guide](docs/manual-settings.md).
+3. **Restore your settings.** Wait for `Your Mac is bootstrapped.` Check the final output for desktop steps that need attention.
+   Then follow the [first-login checklist](docs/manual-settings.md#first-login-checklist).
 
 Find the required app serial numbers in the **Serials for Mac** note in 1Password.
 
@@ -61,7 +63,7 @@ Bootstrap hides widgets on the desktop and in Stage Manager.
 Use [Edit Widgets](docs/operations.md#desktop-widgets) to clear placements that appear when you reveal the desktop.
 
 On Apple silicon, bootstrap installs and selects **Michael's Mac** from the ZIP in the GitHub checkout.
-Check the final summary for a screen saver warning.
+Check the final summary for any screen saver step that needs attention.
 See [screen saver setup and recovery](docs/operations.md#michaels-mac-screen-saver) for the retry command and manual selection.
 
 Bootstrap sets the screen saver to start before the shortest enabled display sleep timer.
@@ -124,6 +126,9 @@ handles Arch repositories and the AUR.
 
 ### macOS install inventory
 
+Bootstrap installs 1Password immediately after Homebrew is ready, before CLI packages and GitHub sign-in.
+It reuses an existing 1Password app. Open the app to sign in while setup continues.
+
 The bootstrap installs these Homebrew casks:
 
 ```text
@@ -137,7 +142,7 @@ tailscale-app, todoist-app, vlc, windows-app, zed
 It installs these Homebrew formulas:
 
 ```text
-awscli, git, gh, node, jq, pngpaste, ruff, prettier, tmux, powerlevel10k,
+awscli, git, gh, node, jq, ripgrep, pngpaste, ruff, prettier, tmux, powerlevel10k,
 zsh-autosuggestions, fastfetch, btop
 ```
 
@@ -149,7 +154,7 @@ Open Reminders MenuBar and allow access to Reminders when macOS prompts you.
 Existing tools and applications are skipped. Dropbox and Zoom are not installed.
 The optional `dbox()` shell helper remains available for a manually installed Dropbox.
 Bootstrap installs the `onedrive` cask when the OneDrive application bundle is missing. It reuses an existing bundle.
-Full verification checks the AWS and Codex commands and the Edge Beta, Windows App, OneDrive, Linear, and Screens 5 bundles.
+Full verification checks the AWS, `rg`, and Codex commands. It also checks the 1Password, Edge Beta, Windows App, OneDrive, Linear, and Screens 5 bundles.
 If Homebrew lists an installed cask whose app is missing, reinstall that cask (for example, `brew reinstall --cask linear`).
 For the OneDrive recovery commands, see [app verification and recovery](docs/operations.md#recovery-and-verification).
 
@@ -200,7 +205,7 @@ Run the platform-aware health check:
 ```
 
 The check validates GitHub authentication, Git ignore wiring, links, and required tools.
-On macOS, `pngpaste`, `btop`, and `fastfetch` are required.
+On macOS, `rg`, `pngpaste`, `btop`, and `fastfetch` are required.
 App-bundle checks confirm installation only; sign-in and settings restoration remain manual.
 GitHub checks require network access. A network failure does not establish a credential failure.
 HTTPS checks confirm the expected API identity, `gh` credential helper, and a private Git read.

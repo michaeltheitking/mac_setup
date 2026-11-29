@@ -251,11 +251,11 @@ HOME="$omarchy_home" git config --global core.excludesfile "$omarchy_home/.gitig
 
 mac_verify_bin="$TEST_ROOT/mac-verify-bin"
 mkdir -p "$mac_verify_bin" "$mac_home/Applications"
-for app in "Microsoft Edge Beta" "Windows App" OneDrive Linear "Screens 5"; do
+for app in 1Password "Microsoft Edge Beta" "Windows App" OneDrive Linear "Screens 5"; do
   mkdir -p "$mac_home/Applications/$app.app/Contents"
   printf '%s\n' '<plist/>' > "$mac_home/Applications/$app.app/Contents/Info.plist"
 done
-for command_name in tmux claude ruff prettier node brew pngpaste btop fastfetch aws codex; do
+for command_name in tmux claude ruff prettier node brew pngpaste btop fastfetch aws codex rg; do
   ln -s /usr/bin/true "$mac_verify_bin/$command_name"
 done
 ln -s "$fake_bin/ssh" "$mac_verify_bin/ssh"
@@ -267,7 +267,7 @@ if ! HOME="$mac_home" PATH="$mac_verify_bin:/usr/bin:/bin" DOTFILES_DIR="$REPO_D
   cat "$verify_log" >&2
   fail "Mac verification failed with all required tools"
 fi
-for command_name in pngpaste btop; do
+for command_name in pngpaste btop rg; do
   rm "$mac_verify_bin/$command_name"
   if HOME="$mac_home" PATH="$mac_verify_bin:/usr/bin:/bin" DOTFILES_DIR="$REPO_DIR" \
     DOTFILES_PLATFORM=macos /bin/bash "$REPO_DIR/verify.sh" > "$verify_log"; then

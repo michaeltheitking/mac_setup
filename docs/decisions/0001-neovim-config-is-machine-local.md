@@ -16,12 +16,9 @@ LazyVim was installed on this device. Its starter config lands in
 
 ## Decision
 
-Neovim's config stays at `~/.config/nvim` as a plain directory. It is not
-tracked in this repo and not symlinked by `setup.sh`. Its supporting tools
-(`neovim`, `fd`, `lazygit`, `ripgrep`, `fzf`) are likewise not added to
-`BREW_FORMULAS`.
-
-This was an explicit choice, not an oversight.
+Neovim's config stays at `~/.config/nvim` as a plain directory. Setup leaves
+`neovim`, `fd`, `lazygit`, and `fzf` as per-machine installs.
+On 2026-11-29, Mac bootstrap added `ripgrep` to `BREW_FORMULAS` as a general shell tool.
 
 ## Rationale
 
@@ -31,13 +28,13 @@ plugin commits that are reasonable to let drift per machine. Keeping it out of
 the repo avoids committing churn from a config that changes every time a plugin
 updates.
 
-The tradeoff was considered and accepted rather than assumed: syncing it would
-have been the more consistent option.
+The shared agent instructions prefer `rg` for repository searches. Installing
+`ripgrep` supports these searches on fresh Macs without managing editor settings.
 
 ## Consequences
 
-- A freshly bootstrapped Mac gets no Neovim and no LazyVim. Setting it up is a
-  manual step, and the tool list above has to be reinstalled by hand.
+- Install Neovim, LazyVim, and their remaining tools separately on Macs that need them.
+- A freshly bootstrapped Mac includes `rg` for terminal searches.
 - Editor config diverges across devices by design. There is no mechanism that
   will warn when it does.
 - This is the first config in the repo that intentionally departs from the

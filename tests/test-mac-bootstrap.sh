@@ -183,11 +183,18 @@ ln -s "$TEST_CASE_DIR/absent" "$DOTFILES_DIR"
 if run_preflight; then fail "broken target symlink incorrectly passed"; fi
 [ -L "$DOTFILES_DIR" ] || fail "conflicting symlink changed"
 
-# Run core verification, app installation and final verification together with local stand-ins.
+# Run installation, verification and desktop setup together with local stand-ins.
 new_case app-retry
 mkdir -p "$DOTFILES_DIR/scripts" "$TEST_CASE_DIR/installed"
-sed -n '/^log "Verifying terminal and GitHub setup"/,$p' "$REPO_DIR/bootstrap_new_mac.sh" > "$TEST_CASE_DIR/app-phase"
-sed -n '/^export HOMEBREW_NO_ASK=/p; /^BREW_CASKS=(/,/^)/p' "$REPO_DIR/bootstrap_new_mac.sh" > "$TEST_CASE_DIR/app-config"
+sed -n '/^log "Updating Homebrew"/,$p' "$REPO_DIR/bootstrap_new_mac.sh" > "$TEST_CASE_DIR/app-phase"
+sed -n '/^GIT_NAME=/p; /^GIT_EMAIL=/p; /^export HOMEBREW_NO_ASK=/p; /^BREW_CASKS=(/,/^)/p; /^BREW_FORMULAS=(/,/^)/p; /^CLAUDE_.*=(/,/^)/p' \
+  "$REPO_DIR/bootstrap_new_mac.sh" > "$TEST_CASE_DIR/app-config"
+printf '#!/bin/bash\nexit 0\n' > "$DOTFILES_DIR/setup.sh"
+chmod +x "$DOTFILES_DIR/setup.sh"
+cat > "$DOTFILES_DIR/scripts/github-auth.sh" <<'STUB'
+[ "$1" = setup ] || exit 9
+echo github-auth >> "$EVENTS"
+STUB
 cat > "$DOTFILES_DIR/verify.sh" <<'STUB'
 #!/bin/bash
 echo "verify ${1:-full}" >> "$EVENTS"
@@ -210,9 +217,12 @@ run_app_phase() (
   unset HOMEBREW_NO_ASK
   source "$TEST_CASE_DIR/app-config"
   log() { :; }
-  have_cmd() { [ "$1" = mas ]; }
+  git() { :; }
+  claude() { :; }
+  have_cmd() { [ "$1" = mas ] || [ "$1" = claude ]; }
   mac_app_present() {
     case "$1" in
+      1Password) [ -f "$TEST_CASE_DIR/installed/1password-app" ] ;;
       OneDrive) [ -f "$TEST_CASE_DIR/installed/onedrive-app" ] ;;
       'Screens 5') [ -f "$TEST_CASE_DIR/installed/screens" ] ;;
       *) exit 9 ;;
@@ -258,8 +268,9 @@ run_app_phase() (
     [ -f "$TEST_CASE_DIR/desktop-available" ]
   }
   brew() {
-    case "$1 $2" in
-      "list --cask") [ -f "$TEST_CASE_DIR/installed/$3" ] ;;
+    case "$1 ${2:-}" in
+      'update ') echo brew-update >> "$EVENTS" ;;
+      'list --formula'|'list --cask') [ -f "$TEST_CASE_DIR/installed/$3" ] ;;
       "install --cask")
         [ "$3" = --adopt ] || exit 9
         if [ "${HOMEBREW_NO_ASK:-}" != 1 ]; then
@@ -268,8 +279,14 @@ run_app_phase() (
         fi
         echo "install $4" >> "$EVENTS"
         [ "$4" != linear ] || [ -f "$TEST_CASE_DIR/retry" ] || return 1
+        [ "$4" != 1password ] || [ ! -f "$TEST_CASE_DIR/1password-install-fails" ] || return 1
         touch "$TEST_CASE_DIR/installed/$4"
         if [ "$4" = onedrive ]; then touch "$TEST_CASE_DIR/installed/onedrive-app"; fi
+        if [ "$4" = 1password ]; then touch "$TEST_CASE_DIR/installed/1password-app"; fi
+        ;;
+      'install '*)
+        echo "formula $2" >> "$EVENTS"
+        touch "$TEST_CASE_DIR/installed/$2"
         ;;
       *) exit 9 ;;
     esac
@@ -279,7 +296,11 @@ run_app_phase() (
 if run_app_phase > "$TEST_CASE_DIR/output" 2>&1; then fail "failed cask reported success"; fi
 ! grep -Fq 'Homebrew asked for approval to install' "$TEST_CASE_DIR/output" || fail "bootstrap left routine Homebrew confirmations enabled"
 grep -Fq 'App installation failed: linear' "$TEST_CASE_DIR/output" || fail "missing app failure summary"
-[ "$(head -1 "$EVENTS")" = 'verify --core' ] || fail "apps ran before core verification"
+[ "$(head -3 "$EVENTS")" = $'brew-update\ninstall 1password\nformula awscli' ] || fail "1Password did not install first"
+grep -Fxq 'Open 1Password and sign in while setup continues.' "$TEST_CASE_DIR/output" || fail "missing early 1Password sign-in instructions"
+awk '/^github-auth$/ { auth = 1 } /^verify --core$/ && auth { core = 1 } /^install / && $2 != "1password" && !core { exit 1 } END { if (!core) exit 1 }' \
+  "$EVENTS" || fail "remaining apps ran before GitHub authentication and core verification"
+grep -qx 'formula ripgrep' "$EVENTS" || fail "bootstrap skipped ripgrep"
 grep -qx 'verify full' "$EVENTS" || fail "app failure skipped final verification"
 ! grep -Fq 'OneDrive application bundle missing' "$TEST_CASE_DIR/output" || fail "bootstrap reached verification without OneDrive"
 ! grep -qx remove-apps "$EVENTS" || fail "failed bootstrap removed preinstalled apps"
@@ -292,24 +313,20 @@ grep -qx 'verify full' "$EVENTS" || fail "app failure skipped final verification
 touch "$TEST_CASE_DIR/retry"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "desktop setup failure blocked bootstrap"
 [ "$(tail -10 "$EVENTS")" = $'verify full\nremove-apps\ndark-mode\nfinder-columns\nstandard-scrolling\nwallpaper\ndock\nhide-widgets\nscreen-saver\nscreen-saver-timing' ] || fail "desktop setup did not run after final verification"
-grep -Fq 'To retry preinstalled app cleanup' "$TEST_CASE_DIR/output" || fail "missing app cleanup retry instructions"
-grep -Fq 'System Settings > Appearance > Dark' "$TEST_CASE_DIR/output" || fail "missing Dark Mode fallback"
-grep -Fq 'View > as Columns' "$TEST_CASE_DIR/output" || fail "missing Finder fallback"
-grep -Fq 'Turn off Natural scrolling in System Settings' "$TEST_CASE_DIR/output" || fail "missing scrolling fallback"
-grep -Fq 'Choose Golden Gate in Dark appearance' "$TEST_CASE_DIR/output" || fail "missing wallpaper fallback"
-grep -Fq 'Set the Dock position to Left' "$TEST_CASE_DIR/output" || fail "missing Dock fallback"
-grep -Fq 'Clear both Show Widgets checkboxes' "$TEST_CASE_DIR/output" || fail "missing widget fallback"
-grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "missing screen saver retry instructions"
-awk '/Your Mac is bootstrapped\./ { finished = 1 } /Screen saver setup needs attention/ && finished { found = 1 } END { exit !found }' \
-  "$TEST_CASE_DIR/output" || fail "bootstrap did not report unresolved screen saver setup in its final summary"
-grep -Fq 'Set Start Screen Saver in System Settings' "$TEST_CASE_DIR/output" || fail "missing screen saver timing fallback"
-grep -Fxq 'Your Mac is bootstrapped.' "$TEST_CASE_DIR/output" || fail "missing success after desktop preference failure"
+awk '/^Your Mac is bootstrapped\.$/ { finished = 1 } finished' "$TEST_CASE_DIR/output" > "$TEST_CASE_DIR/summary"
+grep -Fxq 'Desktop setup needs attention.' "$TEST_CASE_DIR/summary" || fail "missing final desktop setup summary"
+for fallback in 'To retry preinstalled app cleanup' 'System Settings > Appearance > Dark' 'View > as Columns' \
+  'Turn off Natural scrolling in System Settings' 'Choose Golden Gate in Dark appearance' \
+  'Set the Dock position to Left' 'Clear both Show Widgets checkboxes' \
+  'To retry the screen saver later' 'Set Start Screen Saver in System Settings'; do
+  grep -Fq "$fallback" "$TEST_CASE_DIR/summary" || fail "missing final fallback: $fallback"
+done
 touch "$TEST_CASE_DIR/automation-allowed" "$TEST_CASE_DIR/finder-write-allowed" "$TEST_CASE_DIR/scroll-write-allowed" \
   "$TEST_CASE_DIR/screen-saver-archive-available" "$TEST_CASE_DIR/power-settings-available" \
   "$TEST_CASE_DIR/desktop-available" "$TEST_CASE_DIR/app-cleanup-available"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "app retry failed"
 ! grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "successful screen saver install reported a failure"
-! grep -Fq 'Screen saver setup needs attention' "$TEST_CASE_DIR/output" || fail "successful screen saver setup reported a warning"
+! grep -Fq 'Desktop setup needs attention.' "$TEST_CASE_DIR/output" || fail "successful desktop setup reported a warning"
 ! grep -Fq 'To retry preinstalled app cleanup' "$TEST_CASE_DIR/output" || fail "successful app cleanup reported a failure"
 ! grep -Eq 'Choose Golden Gate|Set the Dock position' "$TEST_CASE_DIR/output" || fail "successful desktop setup reported a failure"
 ! grep -Fq 'Clear both Show Widgets checkboxes' "$TEST_CASE_DIR/output" || fail "successful widget setup reported a failure"
@@ -324,13 +341,21 @@ grep -Fxq 'Reminder: Import Bartender settings in Settings > Advanced > Import C
 grep -Fxq "Bartender settings file: $DOTFILES_DIR/bartender/settings.bartenderconfig" "$TEST_CASE_DIR/output" || fail "missing Bartender export path"
 grep -Fxq 'Reminder: Open Fantastical and activate it.' "$TEST_CASE_DIR/output" || fail "missing Fantastical activation reminder"
 grep -Fxq 'Reminder: Open Reminders MenuBar and allow access to Reminders.' "$TEST_CASE_DIR/output" || fail "missing Reminders MenuBar permission reminder"
+grep -Fxq "First-login checklist and app settings: $DOTFILES_DIR/docs/manual-settings.md" "$TEST_CASE_DIR/output" || fail "missing first-login checklist path"
 [ "$(grep -cx 'install linear' "$EVENTS")" = 2 ] || fail "failed cask was not retried"
-for event in 'install ghostty' 'install onedrive' 'install reminders-menubar' 'install zed' screens; do
+for event in 'install 1password' 'formula ripgrep' 'install ghostty' 'install onedrive' 'install reminders-menubar' 'install zed' screens; do
   [ "$(grep -cx "$event" "$EVENTS")" = 1 ] || fail "missing or repeated install: $event"
 done
 rm "$TEST_CASE_DIR/installed/onedrive"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "existing OneDrive bundle failed verification"
 [ "$(grep -cx 'install onedrive' "$EVENTS")" = 1 ] || fail "bootstrap replaced an existing OneDrive bundle"
+rm "$TEST_CASE_DIR/installed/1password-app"
+touch "$TEST_CASE_DIR/1password-install-fails"
+: > "$EVENTS"
+if run_app_phase > "$TEST_CASE_DIR/output" 2>&1; then fail "failed 1Password install reported success"; fi
+grep -Fq 'App installation failed: 1password' "$TEST_CASE_DIR/output" || fail "missing early app failure summary"
+grep -qx 'verify full' "$EVENTS" || fail "failed 1Password install skipped remaining setup"
+! grep -Fq 'Open 1Password and sign in' "$TEST_CASE_DIR/output" || fail "missing 1Password prompted for sign-in"
 
 new_case screen-saver-timing
 run_timing() {

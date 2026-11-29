@@ -65,12 +65,12 @@ Skip an ADR for routine package additions, formatting, or one-off fixes. When a 
 
 ## Bootstrap Script Conventions
 
-- Add GUI apps to the `BREW_CASKS` array in `bootstrap_new_mac.sh`.
+- Add GUI apps to the `BREW_CASKS` array in `bootstrap_new_mac.sh`. Install 1Password in its early step after Homebrew.
 - Add Homebrew CLI tools to the `BREW_FORMULAS` array.
 - For non-Homebrew tools, add an explicit idempotent install step.
 - Keep the script safe to re-run. Existing formulae/casks should be skipped.
 - Keep Homebrew casks installed with `brew install --cask --adopt`.
-- Check the checkout and link conflicts before package installation. Verify terminal and GitHub setup before desktop apps.
+- Check the checkout and link conflicts before package installation. Verify terminal and GitHub setup before the remaining desktop apps.
 - Continue after individual app installation failures. Report all failures and return a failure status.
 - Install Screens 5 through the Mac App Store. Use `mas` when the bundle is missing.
 - Install OneDrive through the `onedrive` cask when its app bundle is missing. `microsoft-office` excludes OneDrive. Verification checks the app bundle.

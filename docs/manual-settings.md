@@ -79,10 +79,18 @@ Dropbox remains optional. Its shell helper does not install or configure Dropbox
 
 ## After bootstrap
 
-Run `./verify.sh`, then complete the manual restore checks above.
+Run `./verify.sh` and check the bootstrap summary for desktop steps that need attention.
+Use the checklist below, then complete the manual restore checks for the apps you use.
 Keep the old machine and private backups until the required workflows work on the replacement.
 File equality, application presence, and successful sign-in each prove different parts of restoration.
 Record actual imports and workflow results before describing a restore as verified.
+
+### First-login checklist
+
+1. **1Password and Edge Beta.** Sign in to 1Password. Install its Edge extension if needed. Unlock it and test a passkey on a site where you already use one. [1Password browser guide](https://support.1password.com/getting-started-browser/)
+2. **OneDrive.** Sign in, confirm the expected folder choices, and open one synced file.
+3. **Tailscale and Screens 5.** Sign in to Tailscale. Connect to the Mac mini through Screens and check the display and input.
+4. **Time Machine.** If you use it, confirm that the first backup completes. [Apple Time Machine guide](https://support.apple.com/en-us/104984)
 
 ## Vendor references
 
