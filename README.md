@@ -34,6 +34,8 @@ you intentionally use another location.
 
 3. **Restore your settings.** Wait for `Your Mac is bootstrapped.` Then follow the [settings guide](docs/manual-settings.md).
 
+Find the required app serial numbers in the **Serials for Mac** note in 1Password.
+
 If an app fails to install, review the error and run the same block again.
 For sign-in problems, see [GitHub setup and recovery](docs/github-authentication.md).
 

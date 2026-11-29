@@ -9,7 +9,7 @@
 3. Choose **Settings → Advanced → Import Configuration**. Select `~/dotfiles/bartender/settings.bartenderconfig`.
 4. Check the visible and hidden menu bar items. Keep the private backup until the layout works as expected.
 
-Enter the license key from your password manager if Bartender requests it. A live import on the new Mac remains unverified.
+If Bartender requests a license key, use the **Serials for Mac** note in 1Password. A live import on the new Mac remains unverified.
 
 ## Refresh the export
 

@@ -11,6 +11,8 @@ These instructions do not establish that an export or restore succeeded on anoth
 4. Record the app version and export date. Keep account recovery information in your password manager.
 5. Exclude credentials, authentication databases, browser profiles, and agent conversation directories.
 
+Find the required app serial numbers in the **Serials for Mac** note in 1Password.
+
 Review exports before sharing them. Device identifiers, private hosts, snippets, and clipboard records can be sensitive.
 Do not export browser passwords to CSV or copy session tokens between devices.
 
