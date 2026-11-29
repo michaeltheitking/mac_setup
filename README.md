@@ -98,6 +98,7 @@ macOS also manages:
 - Tmux
 - Apple Keychain-aware SSH configuration
 - Ghostty configuration
+- [Fastfetch login summary](docs/operations.md#mac-terminal-login-summary)
 
 Omarchy also manages the Linux SSH configuration. Omarchy retains control of
 Bash, Starship, Tmux, Ghostty, Hyprland, and desktop settings. This boundary

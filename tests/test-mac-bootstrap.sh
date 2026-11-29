@@ -32,7 +32,7 @@ for file in setup.sh setup_common.sh setup_macos.sh verify.sh .zshrc .tmux.conf 
   scripts/set-screen-saver-delay.sh scripts/set-mac-desktop.swift \
   assets/MichaelsMac-AppleSilicon.zip claude/remove-bartender-hooks.sh \
   claude/settings.json claude/statusline-command.sh ssh/config ssh/github-known-hosts \
-  ghostty/config.ghostty codex/AGENTS.md; do
+  fastfetch/config.jsonc ghostty/config.ghostty codex/AGENTS.md; do
   mkdir -p "$SOURCE_REPO/$(dirname "$file")"
   cp -p "$REPO_DIR/$file" "$SOURCE_REPO/$file"
 done
@@ -140,6 +140,10 @@ mv "$DOTFILES_DIR/assets/MichaelsMac-AppleSilicon.zip" "$TEST_CASE_DIR/asset-bac
 if run_preflight; then fail "checkout with missing screen saver archive passed"; fi
 grep -Fq 'Missing or empty checkout file: assets/MichaelsMac-AppleSilicon.zip' "$TEST_CASE_DIR/output" || fail "missing screen saver archive diagnosis"
 mv "$TEST_CASE_DIR/asset-backup.zip" "$DOTFILES_DIR/assets/MichaelsMac-AppleSilicon.zip"
+mv "$DOTFILES_DIR/fastfetch/config.jsonc" "$TEST_CASE_DIR/fastfetch-backup.jsonc"
+if run_preflight; then fail "checkout with missing Fastfetch config passed"; fi
+grep -Fq 'Missing or empty checkout file: fastfetch/config.jsonc' "$TEST_CASE_DIR/output" || fail "missing Fastfetch config diagnosis"
+mv "$TEST_CASE_DIR/fastfetch-backup.jsonc" "$DOTFILES_DIR/fastfetch/config.jsonc"
 rm "$DOTFILES_DIR/scripts/github-auth.sh"
 if run_preflight; then fail "incomplete checkout passed"; fi
 

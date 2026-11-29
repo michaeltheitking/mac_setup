@@ -68,6 +68,14 @@ To restore an app, open Trash in Finder, select the app, and choose **File → P
 Bootstrap turns off **Natural scrolling**. To check or change it, open **System Settings → Trackpad → Scroll & Zoom**.
 You can also change the setting in **System Settings → Mouse** when a mouse is connected.
 
+## Mac terminal login summary
+
+Open a new Ghostty window after updating the checkout.
+The macOS Zsh startup hook reads [the bundled Fastfetch config](../fastfetch/config.jsonc).
+It shows the Apple logo, user and host, OS, host model, kernel, uptime, packages, shell, terminal, CPU, GPU, memory, root disk, and battery where available.
+The hook runs once per interactive shell and skips VS Code.
+If Fastfetch runs outside the hook, it uses its normal config search.
+
 ## Mac wallpaper and Dock
 
 Run bootstrap in your signed-in desktop session. The wallpaper step reads the dark image from Apple's Golden Gate video.

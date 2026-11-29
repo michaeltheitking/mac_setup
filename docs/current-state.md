@@ -19,6 +19,10 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: The macOS login hook uses the bundled Fastfetch config for its Apple logo and fixed list of stats.
+  An isolated interactive shell on the Mini showed the requested rows and only the root disk.
+  The VS Code fixture skipped the summary. The Mini has no battery, so the laptop battery row remains unverified.
+
 - 2026-11-29: The new Mac installed Michael's Mac and did not select it during bootstrap.
   The installer now attempts selection when its initial read fails and retries confirmation when macOS returns a temporary error.
   The bootstrap fixture checks that the final summary reports a failed screen saver step.

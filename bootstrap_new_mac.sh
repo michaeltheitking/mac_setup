@@ -149,7 +149,7 @@ required_files=(bootstrap_new_mac.sh setup.sh setup_macos.sh setup_common.sh ver
   scripts/set-mac-desktop.swift
   assets/MichaelsMac-AppleSilicon.zip claude/remove-bartender-hooks.sh
   .zshrc .p10k.zsh .tmux.conf .gitignore_global ssh/config ssh/github-known-hosts
-  ghostty/config.ghostty codex/AGENTS.md claude/settings.json claude/statusline-command.sh)
+  fastfetch/config.jsonc ghostty/config.ghostty codex/AGENTS.md claude/settings.json claude/statusline-command.sh)
 if [ "$(git -C "$DOTFILES_DIR" rev-parse --show-toplevel)" != "$(cd "$DOTFILES_DIR" && pwd -P)" ] ||
    ! git -C "$DOTFILES_DIR" ls-files --error-unmatch -- "${required_files[@]}" >/dev/null 2>&1; then
   echo "Expected the mac_setup repository root at $DOTFILES_DIR. Check DOTFILES_DIR before retrying." >&2

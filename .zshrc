@@ -28,9 +28,10 @@ fi
 # Powerlevel10k startup has finished.
 if [[ -o interactive && "$TERM_PROGRAM" != "vscode" ]] && command -v fastfetch >/dev/null 2>&1; then
   _run_fastfetch_zle_once() {
+    local config="${${(%):-%x}:A:h}/fastfetch/config.jsonc"
     zle -I
     print -r -- >/dev/tty
-    fastfetch --pipe false --logo-print-remaining true >/dev/tty 2>&1
+    fastfetch --config "$config" --pipe false --logo-print-remaining true >/dev/tty 2>&1
     print -r -- >/dev/tty
     print -r -- >/dev/tty
     zle reset-prompt
