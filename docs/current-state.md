@@ -19,6 +19,9 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: Mac bootstrap installs the `reminders-menubar` Homebrew cask and prompts you to allow access to Reminders.
+  The isolated bootstrap test checks installation and skips the cask on reruns. A live installation and first launch remain unverified.
+
 - 2026-11-29: The checkout includes a Bartender 7.2.0 export with the Default profile and menu bar preferences.
   The file matches the private source export. Review covered JSON structure and embedded menu-item data.
   Bootstrap prints the import instructions and file path. A live import on the MacBook Pro remains pending.

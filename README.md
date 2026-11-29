@@ -127,7 +127,7 @@ The bootstrap installs these Homebrew casks:
 1password, bartender, chatgpt, claude, codex,
 cursor, fantastical, font-jetbrains-mono-nerd-font, font-meslo-lg-nerd-font,
 ghostty, grandperspective, istat-menus, linear, microsoft-edge@beta, microsoft-office, notion,
-nvidia-geforce-now, onedrive, openlogi, protonvpn, raindropio, raycast, saffsanity/sill/sill, spotify,
+nvidia-geforce-now, onedrive, openlogi, protonvpn, raindropio, raycast, reminders-menubar, saffsanity/sill/sill, spotify,
 tailscale-app, todoist-app, vlc, windows-app, zed
 ```
 
@@ -142,6 +142,7 @@ Other install steps provide Xcode Command Line Tools, Homebrew,
 `@anthropic-ai/claude-code` through npm, and [Screens 5](https://apps.apple.com/us/app/id1663047912) through the Mac App Store.
 If Screens 5 is missing, bootstrap installs the Homebrew formula `mas` as needed and runs `mas get 1663047912`.
 Sign in to the App Store if prompted. Restore an existing Screens purchase inside the app if needed.
+Open Reminders MenuBar and allow access to Reminders when macOS prompts you.
 Existing tools and applications are skipped. Dropbox and Zoom are not installed.
 The optional `dbox()` shell helper remains available for a manually installed Dropbox.
 Bootstrap installs the `onedrive` cask when the OneDrive application bundle is missing. It reuses an existing bundle.

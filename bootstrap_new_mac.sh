@@ -40,6 +40,7 @@ BREW_CASKS=(
   protonvpn
   raindropio
   raycast
+  reminders-menubar
   saffsanity/sill/sill
   spotify
   tailscale-app
@@ -339,6 +340,7 @@ echo "Reminder: Activate Bartender with the license key from your password manag
 echo "Reminder: Import Bartender settings in Settings > Advanced > Import Configuration."
 echo "Bartender settings file: $DOTFILES_DIR/bartender/settings.bartenderconfig"
 echo "Reminder: Open Fantastical and activate it."
+echo "Reminder: Open Reminders MenuBar and allow access to Reminders."
 echo "To remove desktop widgets that reappear, Control-click the wallpaper, choose Edit Widgets, and remove each widget."
 echo "Restore other app settings with: $DOTFILES_DIR/docs/manual-settings.md"
 echo "Repo remote is now:"
