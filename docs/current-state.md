@@ -19,6 +19,10 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: The checkout includes a Bartender 7.2.0 export with the Default profile and menu bar preferences.
+  The file matches the private source export. Review covered JSON structure and embedded menu-item data.
+  Bootstrap prints the import instructions and file path. A live import on the MacBook Pro remains pending.
+
 - 2026-11-29: A new MacBook Pro stopped at verification with a missing OneDrive bundle.
   Homebrew's Office cask version `16.115.26112215` excludes OneDrive. Bootstrap now installs the standalone cask when the bundle is missing.
   This supersedes the October 9 package assumption below. Bootstrap also skips Homebrew's routine package confirmations.

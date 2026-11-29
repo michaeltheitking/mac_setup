@@ -336,6 +336,8 @@ echo "Reminder: restore iStat Menus settings from the exported file in your Docu
 echo "A copy without license or device fields is available at: $DOTFILES_DIR/istat-menus/settings.ismp7"
 echo "Import it through iStat Menus; activate the app separately if required."
 echo "Reminder: Activate Bartender with the license key from your password manager."
+echo "Reminder: Import Bartender settings in Settings > Advanced > Import Configuration."
+echo "Bartender settings file: $DOTFILES_DIR/bartender/settings.bartenderconfig"
 echo "Reminder: Open Fantastical and activate it."
 echo "To remove desktop widgets that reappear, Control-click the wallpaper, choose Edit Widgets, and remove each widget."
 echo "Restore other app settings with: $DOTFILES_DIR/docs/manual-settings.md"

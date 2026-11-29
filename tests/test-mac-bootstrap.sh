@@ -312,6 +312,8 @@ grep -Fxq 'Finder Column View saved as the default.' "$TEST_CASE_DIR/output" || 
 grep -Fxq 'Natural scrolling is off.' "$TEST_CASE_DIR/output" || fail "missing scrolling success"
 grep -qx 0 "$TEST_CASE_DIR/scroll-direction" || fail "bootstrap did not save standard scrolling"
 grep -Fxq 'Reminder: Activate Bartender with the license key from your password manager.' "$TEST_CASE_DIR/output" || fail "missing Bartender activation reminder"
+grep -Fxq 'Reminder: Import Bartender settings in Settings > Advanced > Import Configuration.' "$TEST_CASE_DIR/output" || fail "missing Bartender import reminder"
+grep -Fxq "Bartender settings file: $DOTFILES_DIR/bartender/settings.bartenderconfig" "$TEST_CASE_DIR/output" || fail "missing Bartender export path"
 grep -Fxq 'Reminder: Open Fantastical and activate it.' "$TEST_CASE_DIR/output" || fail "missing Fantastical activation reminder"
 [ "$(grep -cx 'install linear' "$EVENTS")" = 2 ] || fail "failed cask was not retried"
 for event in 'install ghostty' 'install onedrive' 'install zed' screens; do

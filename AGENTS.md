@@ -80,6 +80,7 @@ Skip an ADR for routine package additions, formatting, or one-off fixes. When a 
 - Keep Claude Code installed via `npm install -g @anthropic-ai/claude-code`; `node` must remain in `BREW_FORMULAS`.
 - Keep the final output reminder to restore iStat Menus settings from the exported file in the Documents folder.
 - iStat Menus settings should be restored through the app's own import UI, not by copying raw plist files unless explicitly requested.
+- Keep the Bartender import reminder and its path to the reviewed export in the final output. Import through Bartender Settings.
 - Use `scripts/github-auth.sh setup` in both bootstraps. Keep HTTPS as the future-machine default.
 - Require native credential storage for bootstrap. Do not print tokens or enable `--insecure-storage`.
 - Keep existing device credentials, keys, and repository remotes unchanged unless migration is requested.

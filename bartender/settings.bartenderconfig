@@ -1,0 +1,90 @@
+{
+  "appVersion" : "7.2.0",
+  "exportedAt" : "2026-11-29T19:50:22.541Z",
+  "format" : "com.surteesstudios.bartender.config",
+  "formatVersion" : 2,
+  "macOSVersion" : "27.2.1",
+  "profiles" : [
+    {
+      "alwaysHiddenItemOrderKeys" : [
+
+      ],
+      "controlCentreAllowedStates" : {
+
+      },
+      "createdAt" : "2026-09-15T22:40:50.236Z",
+      "hiddenItemOrderKeys" : [
+        "plist:module:Sound",
+        "plist:status:com.getdropbox.dropbox::Item-0",
+        "plist:status:io.tailscale.ipn.macsys::Item-0",
+        "plist:status:com.microsoft.OneDrive::Item-0",
+        "plist:status:com.raycast.macos::Item-0",
+        "plist:status:com.openai.codex::Item-0",
+        "plist:status:com.electron.wispr-flow::Item-0",
+        "portable:eyJhbGlhc2VzIjpbInBsaXN0OnN0YXR1czpjb20uMXBhc3N3b3JkLjFwYXNzd29yZDo6YmIzY2MyM2MtNjk1MC00ZTk2LThiNDAtODUwZTA5ZjQ2OTM0Il0sInNvbGVPd25lciI6ImNvbS4xcGFzc3dvcmQuMXBhc3N3b3JkIiwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmNvbS4xcGFzc3dvcmQuMXBhc3N3b3JkOjpiYjNjYzIzYy02OTUwLTRlOTYtOGI0MC04NTBlMDlmNDY5MzQifQ==",
+        "plist:status:com.astropad.workbench::Item-0",
+        "plist:status:com.todoist.mac.Todoist::Item-0"
+      ],
+      "id" : "default",
+      "menuBarAgentOrder" : [
+        "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmFwcGxlLk1lbnVCYXJBZ2VudDpjb20uYXBwbGUuTWVudUJhckFnZW50OmNvbS5hcHBsZS5tZW51ZXh0cmEuY2xvY2siLCJsYWJlbDpjb20uYXBwbGUuTWVudUJhckFnZW50OmNvbS5hcHBsZS5NZW51QmFyQWdlbnQ6Q2xvY2siLCJwbGlzdDptb2R1bGU6Q2xvY2siXSwic291cmNlS2V5IjoicGxpc3Q6bW9kdWxlOkNsb2NrIn0=",
+        "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmFwcGxlLk1lbnVCYXJBZ2VudDpjb20uYXBwbGUuTWVudUJhckFnZW50OmNvbS5hcHBsZS5tZW51ZXh0cmEuY29udHJvbGNlbnRlciIsImxhYmVsOmNvbS5hcHBsZS5NZW51QmFyQWdlbnQ6Y29tLmFwcGxlLk1lbnVCYXJBZ2VudDpDb250cm9sIENlbnRlciIsInBsaXN0Om1vZHVsZTpCZW50b0JveC0wIl0sInNvdXJjZUtleSI6InBsaXN0Om1vZHVsZTpCZW50b0JveC0wIn0=",
+        "status:ch.protonvpn.mac::Item-0",
+        "status:com.cmuxterm.app::Item-0",
+        "status:me.saffer.sill.mac::SillStatusItem",
+        "status:bobko.aerospace::Item-0",
+        "status:com.apple.ScriptMonitor::Item-0",
+        "module:AudioVideoModule",
+        "portable:eyJhbGlhc2VzIjpbImxhYmVsOjg1QzI3Tks5MkMuY29tLmZsZXhpYml0cy5mYW50YXN0aWNhbDIubWFjLmhlbHBlcjo4NUMyN05LOTJDLmNvbS5mbGV4aWJpdHMuZmFudGFzdGljYWwyLm1hYy5oZWxwZXI6RmFudGFzdGljYWwiLCJwbGlzdDpzdGF0dXM6ODVDMjdOSzkyQy5jb20uZmxleGliaXRzLmZhbnRhc3RpY2FsMi5tYWMuaGVscGVyOjpGYW50YXN0aWNhbCJdLCJzb2xlT3duZXIiOiI4NUMyN05LOTJDLmNvbS5mbGV4aWJpdHMuZmFudGFzdGljYWwyLm1hYy5oZWxwZXIiLCJzb3VyY2VLZXkiOiJwbGlzdDpzdGF0dXM6ODVDMjdOSzkyQy5jb20uZmxleGliaXRzLmZhbnRhc3RpY2FsMi5tYWMuaGVscGVyOjpGYW50YXN0aWNhbCJ9",
+        "status:com.microsoft.rdc.macos::Item-0",
+        "status:com.apple.accessoryaccess.uiagent::com.apple.accessoryaccess.uiagent.MenuItem",
+        "module:Battery",
+        "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5iYXR0ZXJ5IiwibGFiZWw6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmlTdGF0IE1lbnVzIEJhdHRlcnkiLCJwbGlzdDpzdGF0dXM6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czo6Y29tLmJqYW5nby5pc3RhdG1lbnVzLmJhdHRlcnkiXSwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6OmNvbS5iamFuZ28uaXN0YXRtZW51cy5iYXR0ZXJ5In0=",
+        "module:WiFi",
+        "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5jcHUiLCJsYWJlbDpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6aVN0YXQgTWVudXMgQ1BVIiwicGxpc3Q6c3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6OmNvbS5iamFuZ28uaXN0YXRtZW51cy5jcHUiXSwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6OmNvbS5iamFuZ28uaXN0YXRtZW51cy5jcHUifQ==",
+        "status:iStat Menus Menubar::com.bjango.istatmenus.battery",
+        "status:com.surteesstudios.Bartender::GoldenGateBar",
+        "module:FocusModes",
+        "status:iStat Menus Menubar::com.bjango.istatmenus.cpu",
+        "status:com.electron.wispr-flow::Item-0",
+        "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5tZW1vcnkiLCJsYWJlbDpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6aVN0YXQgTWVudXMgTWVtb3J5IiwicGxpc3Q6c3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6OmNvbS5iamFuZ28uaXN0YXRtZW51cy5tZW1vcnkiXSwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6OmNvbS5iamFuZ28uaXN0YXRtZW51cy5tZW1vcnkifQ==",
+        "status:com.surteesstudios.Bartender::EItem",
+        "status:iStat Menus Menubar::com.bjango.istatmenus.memory",
+        "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5uZXR3b3JrIiwibGFiZWw6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czpjb20uYmphbmdvLmlzdGF0bWVudXMuc3RhdHVzOmlTdGF0IE1lbnVzIE5ldHdvcmsiLCJwbGlzdDpzdGF0dXM6Y29tLmJqYW5nby5pc3RhdG1lbnVzLnN0YXR1czo6Y29tLmJqYW5nby5pc3RhdG1lbnVzLm5ldHdvcmsiXSwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmNvbS5iamFuZ28uaXN0YXRtZW51cy5zdGF0dXM6OmNvbS5iamFuZ28uaXN0YXRtZW51cy5uZXR3b3JrIn0=",
+        "status:com.surteesstudios.Bartender::statusItem",
+        "status:iStat Menus Menubar::com.bjango.istatmenus.network",
+        "status:com.surteesstudios.Bartender::HISItem",
+        "portable:eyJhbGlhc2VzIjpbImxhYmVsOmJyLmNvbS5kYW1hc2Nlbm9yYWZhZWwucmVtaW5kZXJzLW1lbnViYXI6YnIuY29tLmRhbWFzY2Vub3JhZmFlbC5yZW1pbmRlcnMtbWVudWJhcjo2IiwicGxpc3Q6c3RhdHVzOmJyLmNvbS5kYW1hc2Nlbm9yYWZhZWwucmVtaW5kZXJzLW1lbnViYXI6Okl0ZW0tMCJdLCJzb2xlT3duZXIiOiJici5jb20uZGFtYXNjZW5vcmFmYWVsLnJlbWluZGVycy1tZW51YmFyIiwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmJyLmNvbS5kYW1hc2Nlbm9yYWZhZWwucmVtaW5kZXJzLW1lbnViYXI6Okl0ZW0tMCJ9",
+        "status:com.todoist.mac.Todoist::Item-0",
+        "portable:eyJhbGlhc2VzIjpbInBsaXN0OnN0YXR1czpjb20uMXBhc3N3b3JkLjFwYXNzd29yZDo6YmIzY2MyM2MtNjk1MC00ZTk2LThiNDAtODUwZTA5ZjQ2OTM0Il0sInNvbGVPd25lciI6ImNvbS4xcGFzc3dvcmQuMXBhc3N3b3JkIiwic291cmNlS2V5IjoicGxpc3Q6c3RhdHVzOmNvbS4xcGFzc3dvcmQuMXBhc3N3b3JkOjpiYjNjYzIzYy02OTUwLTRlOTYtOGI0MC04NTBlMDlmNDY5MzQifQ==",
+        "status:com.openai.codex::Item-0",
+        "status:com.astropad.workbench::Item-0",
+        "status:com.raycast.macos::Item-0",
+        "status:com.raycast.macos::raycastIcon",
+        "status:com.microsoft.OneDrive::Item-0",
+        "status:io.tailscale.ipn.macsys::Item-0",
+        "module:NowPlaying",
+        "status:com.getdropbox.dropbox::Item-0",
+        "status:iStat Menus Menubar::com.bjango.istatmenus.weather",
+        "module:Sound",
+        "status:com.anthropic.claudefordesktop::Item-0",
+        "status:notion.id::5c1f8e2a-7d43-4b9e-a6f0-3e8b2d91c47a",
+        "status:com.if.Amphetamine::Amphetamine",
+        "status:com.bjango.istatmenus.status::com.bjango.istatmenus.time",
+        "status:com.surteesstudios.Bartender::RHSItem"
+      ],
+      "name" : "Default",
+      "newItemsPlacement" : {
+        "beforeKey" : "portable:eyJhbGlhc2VzIjpbImF4aWQ6Y29tLmFwcGxlLk1lbnVCYXJBZ2VudDpjb20uYXBwbGUuTWVudUJhckFnZW50OmNvbS5hcHBsZS5tZW51ZXh0cmEuY29udHJvbGNlbnRlciIsImxhYmVsOmNvbS5hcHBsZS5NZW51QmFyQWdlbnQ6Y29tLmFwcGxlLk1lbnVCYXJBZ2VudDpDb250cm9sIENlbnRlciIsInBsaXN0Om1vZHVsZTpCZW50b0JveC0wIl0sInNvdXJjZUtleSI6InBsaXN0Om1vZHVsZTpCZW50b0JveC0wIn0=",
+        "section" : "visible"
+      },
+      "updatedAt" : "2026-11-27T18:55:12.900Z"
+    }
+  ],
+  "settings" : {
+    "GoldenGateBarItemImageMode" : "onlyShown",
+    "GoldenGateBartenderBarAlwaysShowsAppIcons" : false,
+    "GoldenGateBartenderBarEnabled" : true,
+    "GoldenGateHideBartenderMenuBarItem" : true
+  }
+}

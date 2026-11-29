@@ -28,4 +28,5 @@ Document data requirements without embedding private values. Do not synchronize 
 - `scripts/`: Command entry points and maintenance helpers.
 - `assets/`: Reviewed release assets shipped with the checkout, including the Apple silicon screen saver ZIP.
 - `ghostty/`: Managed terminal configuration.
+- `bartender/`: Reviewed Bartender configuration export and in-app import and refresh instructions.
 - `istat-menus/`: Reviewed macOS preferences export and manual restore instructions; excludes license and device fields.
