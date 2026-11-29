@@ -292,6 +292,14 @@ else
   echo "Could not save the Finder default. In Finder, choose View > as Columns." >&2
 fi
 
+log "Setting standard scrolling"
+if defaults write -g com.apple.swipescrolldirection -bool false &&
+   [ "$(defaults read -g com.apple.swipescrolldirection)" = 0 ]; then
+  echo "Natural scrolling is off."
+else
+  echo "Turn off Natural scrolling in System Settings > Trackpad > Scroll & Zoom or in Mouse settings." >&2
+fi
+
 log "Setting the Golden Gate Dark wallpaper"
 if ! swift "$DOTFILES_DIR/scripts/set-mac-desktop.swift" wallpaper; then
   echo "Choose Golden Gate in Dark appearance in System Settings > Wallpaper." >&2

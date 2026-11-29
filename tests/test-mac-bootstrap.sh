@@ -214,9 +214,19 @@ run_app_phase() (
     [ -f "$TEST_CASE_DIR/automation-allowed" ]
   }
   defaults() {
-    [ "$*" = 'write com.apple.finder FXPreferredViewStyle -string clmv' ] || exit 9
-    echo finder-columns >> "$EVENTS"
-    [ -f "$TEST_CASE_DIR/finder-write-allowed" ]
+    case "$*" in
+      'write com.apple.finder FXPreferredViewStyle -string clmv')
+        echo finder-columns >> "$EVENTS"
+        [ -f "$TEST_CASE_DIR/finder-write-allowed" ]
+        ;;
+      'write -g com.apple.swipescrolldirection -bool false')
+        echo standard-scrolling >> "$EVENTS"
+        [ -f "$TEST_CASE_DIR/scroll-write-allowed" ] || return 1
+        printf '0\n' > "$TEST_CASE_DIR/scroll-direction"
+        ;;
+      'read -g com.apple.swipescrolldirection') cat "$TEST_CASE_DIR/scroll-direction" ;;
+      *) exit 9 ;;
+    esac
   }
   swift() {
     [ "$#" = 2 ] && [ "$1" = "$DOTFILES_DIR/scripts/set-mac-desktop.swift" ] || exit 9
@@ -252,22 +262,24 @@ grep -qx 'verify full' "$EVENTS" || fail "app failure skipped final verification
 ! grep -qx remove-apps "$EVENTS" || fail "failed bootstrap removed preinstalled apps"
 ! grep -qx dark-mode "$EVENTS" || fail "failed bootstrap changed appearance"
 ! grep -qx finder-columns "$EVENTS" || fail "failed bootstrap changed Finder"
+! grep -qx standard-scrolling "$EVENTS" || fail "failed bootstrap changed scrolling direction"
 ! grep -Eq '^(wallpaper|dock|hide-widgets)$' "$EVENTS" || fail "failed bootstrap changed desktop settings"
 ! grep -qx screen-saver "$EVENTS" || fail "failed bootstrap installed the screen saver"
 ! grep -qx screen-saver-timing "$EVENTS" || fail "failed bootstrap changed the screen saver delay"
 touch "$TEST_CASE_DIR/retry"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "desktop setup failure blocked bootstrap"
-[ "$(tail -9 "$EVENTS")" = $'verify full\nremove-apps\ndark-mode\nfinder-columns\nwallpaper\ndock\nhide-widgets\nscreen-saver\nscreen-saver-timing' ] || fail "desktop setup did not run after final verification"
+[ "$(tail -10 "$EVENTS")" = $'verify full\nremove-apps\ndark-mode\nfinder-columns\nstandard-scrolling\nwallpaper\ndock\nhide-widgets\nscreen-saver\nscreen-saver-timing' ] || fail "desktop setup did not run after final verification"
 grep -Fq 'To retry preinstalled app cleanup' "$TEST_CASE_DIR/output" || fail "missing app cleanup retry instructions"
 grep -Fq 'System Settings > Appearance > Dark' "$TEST_CASE_DIR/output" || fail "missing Dark Mode fallback"
 grep -Fq 'View > as Columns' "$TEST_CASE_DIR/output" || fail "missing Finder fallback"
+grep -Fq 'Turn off Natural scrolling in System Settings' "$TEST_CASE_DIR/output" || fail "missing scrolling fallback"
 grep -Fq 'Choose Golden Gate in Dark appearance' "$TEST_CASE_DIR/output" || fail "missing wallpaper fallback"
 grep -Fq 'Set the Dock position to Left' "$TEST_CASE_DIR/output" || fail "missing Dock fallback"
 grep -Fq 'Clear both Show Widgets checkboxes' "$TEST_CASE_DIR/output" || fail "missing widget fallback"
 grep -Fq 'To retry the screen saver later' "$TEST_CASE_DIR/output" || fail "missing screen saver retry instructions"
 grep -Fq 'Set Start Screen Saver in System Settings' "$TEST_CASE_DIR/output" || fail "missing screen saver timing fallback"
 grep -Fxq 'Your Mac is bootstrapped.' "$TEST_CASE_DIR/output" || fail "missing success after desktop preference failure"
-touch "$TEST_CASE_DIR/automation-allowed" "$TEST_CASE_DIR/finder-write-allowed" \
+touch "$TEST_CASE_DIR/automation-allowed" "$TEST_CASE_DIR/finder-write-allowed" "$TEST_CASE_DIR/scroll-write-allowed" \
   "$TEST_CASE_DIR/screen-saver-archive-available" "$TEST_CASE_DIR/power-settings-available" \
   "$TEST_CASE_DIR/desktop-available" "$TEST_CASE_DIR/app-cleanup-available"
 run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "app retry failed"
@@ -278,6 +290,8 @@ run_app_phase > "$TEST_CASE_DIR/output" 2>&1 || fail "app retry failed"
 grep -Fq 'Edit Widgets' "$TEST_CASE_DIR/output" || fail "missing desktop widget removal reminder"
 grep -Fxq 'Dark Mode enabled.' "$TEST_CASE_DIR/output" || fail "missing Dark Mode success"
 grep -Fxq 'Finder Column View saved as the default.' "$TEST_CASE_DIR/output" || fail "missing Finder success"
+grep -Fxq 'Natural scrolling is off.' "$TEST_CASE_DIR/output" || fail "missing scrolling success"
+grep -qx 0 "$TEST_CASE_DIR/scroll-direction" || fail "bootstrap did not save standard scrolling"
 grep -Fxq 'Reminder: Activate Bartender with the license key from your password manager.' "$TEST_CASE_DIR/output" || fail "missing Bartender activation reminder"
 grep -Fxq 'Reminder: Open Fantastical and activate it.' "$TEST_CASE_DIR/output" || fail "missing Fantastical activation reminder"
 [ "$(grep -cx 'install linear' "$EVENTS")" = 2 ] || fail "failed cask was not retried"

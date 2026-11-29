@@ -54,6 +54,11 @@ swift ~/dotfiles/scripts/set-mac-desktop.swift remove-apps
 
 To restore an app, open Trash in Finder, select the app, and choose **File → Put Back**.
 
+## Mac scrolling direction
+
+Bootstrap turns off **Natural scrolling**. To check or change it, open **System Settings → Trackpad → Scroll & Zoom**.
+You can also change the setting in **System Settings → Mouse** when a mouse is connected.
+
 ## Mac wallpaper and Dock
 
 Run bootstrap in your signed-in desktop session. The wallpaper step reads the dark image from Apple's Golden Gate video.

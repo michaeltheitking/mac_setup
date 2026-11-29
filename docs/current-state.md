@@ -19,6 +19,10 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-29: Mac bootstrap turns off Natural scrolling after final verification.
+  The bootstrap fixture checks the saved preference and the fallback if the write fails.
+  A live scrolling test on the new MacBook Pro remains pending.
+
 - 2026-11-29: Mac bootstrap moves Keynote, Numbers, Pages, and removable Tips to Trash after final verification.
   The macOS 27.2.1 host has Tips under `/System/Applications`. The cleanup skips that system copy.
   Isolated checks cover current and older iWork bundles, unrelated apps, protected Tips, and retry after an individual failure.
