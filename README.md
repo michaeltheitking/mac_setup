@@ -124,6 +124,11 @@ Import it manually through the app. License and device fields are excluded from 
 macOS uses Homebrew formulas and casks. Omarchy uses `omarchy pkg add`, which
 handles Arch repositories and the AUR.
 
+On macOS, run `brewall` to update Homebrew, upgrade eligible installed formulas
+and casks, and remove old versions and downloads. This includes Microsoft Office,
+self-updating casks, and casks that Homebrew marks as `latest`.
+Homebrew respects package pins and can quit open apps during upgrades.
+
 ### macOS install inventory
 
 Bootstrap installs 1Password immediately after Homebrew is ready, before CLI packages and GitHub sign-in.

@@ -7,6 +7,11 @@ export HOME="$fixture" TMPDIR="$fixture" PATH="/usr/bin:/bin"
 source "$repo/.zshrc" || true
 
 fail() { print -u2 -- "$1"; exit 1; }
+brew() { print -r -- "$*"; }
+[[ "$(eval brewall)" == $'update\nupgrade --greedy\ncleanup' ]] ||
+  fail 'brewall must update Homebrew, upgrade all eligible packages, and clean up'
+unfunction brew
+
 aws() { print -r -- "$*" >> "$fixture/aws-log"; }
 mkdir "$fixture/site"
 cd "$fixture/site"
@@ -36,4 +41,4 @@ done
 failure=none
 clip
 grep -Eq '^/tmp/claude-images/clip-.+\.png$' "$fixture/clipboard"
-print 'PASS: website deployment guard and clipboard transfer'
+print 'PASS: Homebrew updates, website deployment guard, and clipboard transfer'

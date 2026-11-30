@@ -65,7 +65,7 @@ add-zsh-hook precmd _set_terminal_title
 # Aliases
 # -----------------------------------------------------------------------------
 alias claudeauto="claude --permission-mode auto"
-alias brewall='brew update && brew upgrade && brew cleanup'
+alias brewall='brew update && brew upgrade --greedy && brew cleanup'
 alias devbox='ssh -t devbox /opt/homebrew/bin/tmux new -As main'
 alias devclaude='ssh -t devbox /opt/homebrew/bin/tmux new -As claude'
 

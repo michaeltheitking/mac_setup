@@ -19,6 +19,9 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-30: `brewall` uses `brew upgrade --greedy` to include Office and other casks that plain `brew upgrade` can skip.
+  Local Homebrew checks list Office as outdated with `--greedy` only. The shell test verifies the command sequence with a stub.
+
 - 2026-11-30: Mac bootstrap no longer installs Cursor or Sill. This supersedes the October 19 Sill setup entry.
   The cask inventory and isolated bootstrap checks confirm the change.
 
