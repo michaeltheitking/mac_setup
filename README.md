@@ -133,9 +133,9 @@ The bootstrap installs these Homebrew casks:
 
 ```text
 1password, bartender, chatgpt, claude, codex,
-cursor, fantastical, font-jetbrains-mono-nerd-font, font-meslo-lg-nerd-font,
+fantastical, font-jetbrains-mono-nerd-font, font-meslo-lg-nerd-font,
 ghostty, grandperspective, istat-menus, linear, microsoft-edge@beta, microsoft-office, notion,
-nvidia-geforce-now, onedrive, openlogi, protonvpn, raindropio, raycast, reminders-menubar, saffsanity/sill/sill, spotify,
+nvidia-geforce-now, onedrive, openlogi, protonvpn, raindropio, raycast, reminders-menubar, spotify,
 tailscale-app, todoist-app, vlc, windows-app, zed
 ```
 
@@ -157,12 +157,6 @@ Bootstrap installs the `onedrive` cask when the OneDrive application bundle is m
 Full verification checks the AWS, `rg`, and Codex commands. It also checks the 1Password, Edge Beta, Windows App, OneDrive, Linear, and Screens 5 bundles.
 If Homebrew lists an installed cask whose app is missing, reinstall that cask (for example, `brew reinstall --cask linear`).
 For the OneDrive recovery commands, see [app verification and recovery](docs/operations.md#recovery-and-verification).
-
-[Sill for Mac](https://getsill.app/download.html) streams Mac windows to an iPhone or iPad.
-Its official `saffsanity/sill/sill` cask installs the vendor's DMG with SHA-256 verification
-and supports Intel and Apple silicon on macOS 14 or later. The existing cask loop skips installed
-casks and uses `--adopt` for matching app bundles installed outside Homebrew.
-Permissions and device pairing remain [manual follow-ups](docs/manual-settings.md).
 
 Both bootstrap scripts install these Claude plugins:
 

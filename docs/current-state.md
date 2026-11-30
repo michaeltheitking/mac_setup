@@ -19,6 +19,9 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-11-30: Mac bootstrap no longer installs Cursor or Sill. This supersedes the October 19 Sill setup entry.
+  The cask inventory and isolated bootstrap checks confirm the change.
+
 - 2026-11-29: Mac bootstrap installs 1Password after Homebrew and prompts for sign-in while setup continues.
   It installs `ripgrep`, checks for `rg`, and lists failed desktop setup steps with recovery instructions at the end.
   The manual guide includes a first-login checklist for 1Password, OneDrive, and Screens over Tailscale.

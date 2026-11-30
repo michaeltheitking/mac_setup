@@ -22,7 +22,6 @@ BREW_CASKS=(
   chatgpt
   claude
   codex
-  cursor
   fantastical
   font-jetbrains-mono-nerd-font
   font-meslo-lg-nerd-font
@@ -40,7 +39,6 @@ BREW_CASKS=(
   raindropio
   raycast
   reminders-menubar
-  saffsanity/sill/sill
   spotify
   tailscale-app
   todoist-app
