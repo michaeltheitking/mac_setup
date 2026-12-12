@@ -19,6 +19,9 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-12-12: Mac bootstrap includes the Homebrew `powershell` formula.
+  The local `pwsh --version` check reported PowerShell 7.7.1. The isolated bootstrap test checks installation and reuse.
+
 - 2026-11-30: `brewall` uses `brew upgrade --greedy` to include Office and other casks that plain `brew upgrade` can skip.
   Local Homebrew checks list Office as outdated with `--greedy` only. The shell test verifies the command sequence with a stub.
 

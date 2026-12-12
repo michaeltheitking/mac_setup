@@ -343,7 +343,7 @@ grep -Fxq 'Reminder: Open Fantastical and activate it.' "$TEST_CASE_DIR/output" 
 grep -Fxq 'Reminder: Open Reminders MenuBar and allow access to Reminders.' "$TEST_CASE_DIR/output" || fail "missing Reminders MenuBar permission reminder"
 grep -Fxq "First-login checklist and app settings: $DOTFILES_DIR/docs/manual-settings.md" "$TEST_CASE_DIR/output" || fail "missing first-login checklist path"
 [ "$(grep -cx 'install linear' "$EVENTS")" = 2 ] || fail "failed cask was not retried"
-for event in 'install 1password' 'formula ripgrep' 'install ghostty' 'install onedrive' 'install reminders-menubar' 'install zed' screens; do
+for event in 'install 1password' 'formula ripgrep' 'formula powershell' 'install ghostty' 'install onedrive' 'install reminders-menubar' 'install zed' screens; do
   [ "$(grep -cx "$event" "$EVENTS")" = 1 ] || fail "missing or repeated install: $event"
 done
 rm "$TEST_CASE_DIR/installed/onedrive"

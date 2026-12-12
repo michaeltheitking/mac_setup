@@ -54,6 +54,7 @@ BREW_FORMULAS=(
   node
   jq
   ripgrep
+  powershell
   pngpaste
   ruff
   prettier

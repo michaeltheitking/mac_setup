@@ -147,9 +147,11 @@ tailscale-app, todoist-app, vlc, windows-app, zed
 It installs these Homebrew formulas:
 
 ```text
-awscli, git, gh, node, jq, ripgrep, pngpaste, ruff, prettier, tmux, powerlevel10k,
+awscli, git, gh, node, jq, ripgrep, powershell, pngpaste, ruff, prettier, tmux, powerlevel10k,
 zsh-autosuggestions, fastfetch, btop
 ```
+
+Run `pwsh` to start PowerShell. Bootstrap leaves your default shell unchanged.
 
 Other install steps provide Xcode Command Line Tools, Homebrew,
 `@anthropic-ai/claude-code` through npm, and [Screens 5](https://apps.apple.com/us/app/id1663047912) through the Mac App Store.
