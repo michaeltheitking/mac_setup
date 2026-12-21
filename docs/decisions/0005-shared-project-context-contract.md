@@ -13,7 +13,8 @@ Some internal records are intentionally excluded from Git.
 ## Decision
 
 Use the [shared project context standard](../project-context-standard.md) for existing and new projects.
-Keep global rules in codex/AGENTS.md and project-specific rules in each root AGENTS.md.
+Keep global startup and safety rules in codex/AGENTS.md and project-specific rules in each root AGENTS.md.
+Since 2026-12-21, keep file roles, layout, and handoff detail only in the standard. This reduces the context that every session loads.
 Make CLAUDE.md import or link to that same project instruction file.
 Use a document index, current state, structure, operations, decision records, and handoff guidance as the common documentation layer.
 Preserve existing application layouts, runtime paths, and privacy boundaries.

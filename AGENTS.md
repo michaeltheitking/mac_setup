@@ -28,34 +28,12 @@ Use [manual settings backup and restore](docs/manual-settings.md) for settings o
 
 ## Repo Layout
 
-- `bootstrap_new_mac.sh` - fresh-Mac bootstrap script for Xcode CLT, Homebrew, CLI tools, casks, Claude Code, Git, SSH, GitHub auth, and dotfile setup.
-- `bootstrap_omarchy.sh` - Omarchy bootstrap script for personal Arch packages, Git, SSH, GitHub auth, plugins, setup, and verification.
-- `setup.sh` - detects macOS or Omarchy and dispatches to the matching platform setup.
-- `setup_common.sh` - conflict-safe linking helpers and shared Git, Codex, and Claude setup.
-- `setup_macos.sh` - links macOS shell, Tmux, SSH, and Ghostty files; removes retired Bartender hooks.
-- `setup_omarchy.sh` - links portable files and the Linux SSH config while preserving Omarchy-owned configuration.
-- `.zshrc` - zsh shell config. Sources Powerlevel10k and zsh-autosuggestions only when installed.
-- `.tmux.conf` - tmux terminal config. Uses `tmux-256color` and enables RGB color support for `xterm-256color`.
-- `ssh/config` - SSH client config symlinked to `~/.ssh/config`; routes GitHub SSH through `ssh.github.com:443` and includes global keepalives.
-- `ssh/github-known-hosts` - pinned GitHub Ed25519 host key linked into `~/.ssh` on both supported platforms.
-- `ssh/config.omarchy` - Linux SSH client config without Apple Keychain options.
-- `.p10k.zsh` - Powerlevel10k prompt config.
-- `.gitignore_global` - global Git ignore rules, symlinked to `~/.gitignore_global` and wired up through `core.excludesfile`.
-- `codex/AGENTS.md` - global agent instructions, symlinked to both `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` so Codex and Claude Code stay in sync.
-- `claude/skills/` - global Claude Code skills, each symlinked per-skill into `~/.claude/skills/`. Add a new `claude/skills/<name>/SKILL.md` and re-run `setup.sh` to link it.
-- `codex/skills/` - global Codex skills, each symlinked per-skill into `~/.codex/skills/`. Linked per-skill (not the whole directory) so Codex's managed `~/.codex/skills/.system` is left untouched.
-- `claude/settings.json` - Claude Code settings symlinked to `~/.claude/settings.json`.
-- `claude/statusline-command.sh` - Claude Code status line command symlinked to `~/.claude/statusline-command.sh`.
-- `claude/remove-bartender-hooks.sh` - removes retired Bartender hooks from local Claude settings; preserves other hooks and permissions.
-- `verify.sh` - read-only health check for symlink integrity, required tools, and Claude settings hygiene. Run anytime; `bootstrap_new_mac.sh` runs it last.
-- `scripts/check-github-host-key.sh` - validates the managed GitHub Ed25519 host key against its pinned fingerprint.
-- `scripts/github-auth.sh` - shared HTTPS setup and read-only account, storage, and authenticated Git checks.
-- `scripts/github-ssh-auth.sh` - optional bounded GitHub SSH client-authentication health check.
-- `scripts/install-michaels-mac-saver.sh` - verifies the bundled screen saver archive, installs it for the current user, and selects it with System Events.
-- `scripts/set-screen-saver-delay.sh` - sets the screen saver to start before display sleep on battery or AC power.
-- `tests/test_setup.sh` - isolated setup tests for both platforms and link-conflict handling.
-- `ghostty/config.ghostty` - Ghostty terminal config.
-- `docs/decisions/` - architecture decision records for choices that outlive a single change (see Decision Records).
+See [structure rules](docs/structure.md) for directory roles. These points are not obvious from the files:
+
+- `codex/AGENTS.md` is the global instruction file for both agents. It links to `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`.
+- Setup links each skill separately so Codex's managed `~/.codex/skills/.system` stays untouched. Re-run `setup.sh` after you add a skill.
+- `verify.sh` is read-only and safe to run anytime. `bootstrap_new_mac.sh` runs it last.
+- `ssh/config.omarchy` omits Apple Keychain options. Omarchy setup preserves Omarchy-owned configuration.
 
 ## Decision Records
 

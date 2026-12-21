@@ -58,6 +58,7 @@ sign-off. Add open states ("In Progress" / "Todo") only if the user wants the
 full open set.
 
 - `list_issues(team=..., project=..., state="Ready for Review")`
+- Use a limit of 25 or less per call.
 - The unfiltered `list_issues` output is large and can exceed the tool's token
   limit. **Always filter** by `state` (or `updatedAt`). If a result is still saved
   to a file because it's too big, parse that file by character range instead of
@@ -65,7 +66,8 @@ full open set.
 
 ## Step 2 — Understand each issue
 
-For every issue under review:
+For every issue under review, read the issue and its comments once. Fetch them
+again only if the record changed.
 
 - `get_issue(id)` — read the title, full description, and especially the
   **Definition of Done / acceptance criteria**. It also returns `gitBranchName`
@@ -83,7 +85,8 @@ Tie the issue to the code that addresses it — don't infer from the comment:
 - Use `git log --oneline`, `git show <sha>`, and the issue's `gitBranchName`.
 - If the fix is still uncommitted, review the working diff (`git diff`).
 
-Read the real diff.
+Run `git show --stat <sha>` first. Then read the real diff, but skip lockfiles,
+generated files, and vendored files.
 
 ## Step 4 — Review for correctness AND completeness
 
@@ -111,6 +114,8 @@ Re-run the checks yourself.
   `pyproject.toml` / `tox.ini`, or CI config. Use those, not assumed ones.
 - Run the **narrowest relevant tests first**, then broaden to the full suite if
   the change touches shared behavior. Run the project's lint/format check too.
+- Run the full suite at most once per commit, not once per issue. Print only
+  failures and the summary line.
 - Don't trust the implementation comment's pass claims — re-run. (A "2 failing
   tests" claim can really be 13 once you actually run the suite.)
 - **Don't run destructive, irreversible, or production-affecting commands** during
@@ -201,10 +206,5 @@ with the specific findings and end with the disposition (kept in review / reopen
 
 ## Gotchas
 
-- `list_issues` unfiltered is large — always filter by `state`.
-- A fix that lands as an uncommitted working-tree change still needs committing;
-  reviewing it green but leaving it uncommitted makes a "Done" issue fragile.
 - `save_issue`'s `labels` field replaces the label set — include existing labels
   when adding one, or you'll wipe them.
-- Workflow state names differ per team — resolve them with `list_issue_statuses`
-  rather than assuming "Ready for Review" / "Done" exist.
