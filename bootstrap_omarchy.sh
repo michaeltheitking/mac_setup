@@ -18,10 +18,8 @@ CLAUDE_MARKETPLACES=(
 )
 
 CLAUDE_PLUGINS=(
-  "claude-md-management@claude-plugins-official"
   "compound-engineering@compound-engineering-plugin"
   "context7@claude-plugins-official"
-  "skill-creator@claude-plugins-official"
   "superpowers@claude-plugins-official"
   "atlassian@claude-plugins-official"
   "linear@claude-plugins-official"

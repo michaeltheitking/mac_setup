@@ -19,6 +19,10 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-12-21: `verify.sh` reports missing Mac apps as warnings and repeats all issues in its summary. Required checks still fail.
+  OneDrive is intentionally absent on the Mac mini. This supersedes earlier claims that verification requires every app bundle.
+  Both bootstraps no longer install the `claude-md-management` or `skill-creator` Claude plugins.
+
 - 2026-12-12: Mac bootstrap includes the Homebrew `powershell` formula.
   The local `pwsh --version` check reported PowerShell 7.7.1. The isolated bootstrap test checks installation and reuse.
 

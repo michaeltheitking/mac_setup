@@ -75,6 +75,10 @@ Do not move existing launchd credentials or enable new jobs during bootstrap.
 
 ## Verification evidence
 
+On 2026-12-21, the Mac mini still stores its CLI token in `~/.config/gh/hosts.yml` as plaintext with mode `600`.
+API identity and the noninteractive private Git read pass. The storage warning is advisory.
+Keep the file-backed token on the Mini unless its launchd jobs pass Git checks with Keychain storage, including after a reboot.
+
 On 2026-10-09, the Mac mini's API identity and noninteractive private HTTPS Git read pass.
 Its 13 inspected GitHub repository origins use HTTPS. Its existing file-backed CLI credential remains unchanged.
 The updated health check reports no failures and one storage warning.

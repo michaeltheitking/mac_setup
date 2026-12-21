@@ -124,8 +124,9 @@ export AUTH_TEST_SOURCE=keyring AUTH_TEST_STATE=missing
 expect_failure 'browser authorization' setup
 
 # A real pseudo-terminal exercises first login without contacting GitHub.
+# macOS script fails when stdin is a socket, as in some agent shells.
 if [ "$(uname -s)" = Darwin ]; then
-  script -q "$TEST_DIR/tty-log" /bin/bash "$AUTH" setup > "$log" 2>&1
+  script -q "$TEST_DIR/tty-log" /bin/bash "$AUTH" setup </dev/null > "$log" 2>&1
 else
   export AUTH
   script -q -e -c '/bin/bash "$AUTH" setup' "$TEST_DIR/tty-log" > "$log" 2>&1
@@ -138,7 +139,7 @@ grep -Fq 'auth login --hostname github.com --git-protocol https --web' "$AUTH_TE
 rm "$GH_CONFIG_DIR/logged-in"
 export AUTH_TEST_STATE=error AUTH_TEST_ERROR='non-200 OK status code: 401 Unauthorized'
 if [ "$(uname -s)" = Darwin ]; then
-  script -q "$TEST_DIR/tty-log" /bin/bash "$AUTH" setup > "$log" 2>&1
+  script -q "$TEST_DIR/tty-log" /bin/bash "$AUTH" setup </dev/null > "$log" 2>&1
 else
   script -q -e -c '/bin/bash "$AUTH" setup' "$TEST_DIR/tty-log" > "$log" 2>&1
 fi

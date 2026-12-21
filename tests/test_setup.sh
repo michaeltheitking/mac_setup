@@ -267,6 +267,15 @@ if ! HOME="$mac_home" PATH="$mac_verify_bin:/usr/bin:/bin" DOTFILES_DIR="$REPO_D
   cat "$verify_log" >&2
   fail "Mac verification failed with all required tools"
 fi
+# A missing desktop app is reported without failing verification.
+rm -r "$mac_home/Applications/OneDrive.app"
+if ! HOME="$mac_home" PATH="$mac_verify_bin:/usr/bin:/bin" DOTFILES_DIR="$REPO_DIR" \
+  DOTFILES_PLATFORM=macos /bin/bash "$REPO_DIR/verify.sh" > "$verify_log"; then
+  cat "$verify_log" >&2
+  fail "Mac verification failed for a missing desktop app"
+fi
+sed -n '/== Result ==/,$p' "$verify_log" | grep -q 'WARN  OneDrive application bundle missing' \
+  || fail "Mac verification summary did not report the missing desktop app"
 for command_name in pngpaste btop rg; do
   rm "$mac_verify_bin/$command_name"
   if HOME="$mac_home" PATH="$mac_verify_bin:/usr/bin:/bin" DOTFILES_DIR="$REPO_DIR" \

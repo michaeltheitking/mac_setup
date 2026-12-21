@@ -3,7 +3,8 @@
 #
 # Safe to run anytime: it makes NO changes, only inspects. Run it after
 # bootstrap, periodically, or whenever something feels off. Exits non-zero if
-# any hard check (FAIL) fails; WARN items are advisory.
+# any hard check (FAIL) fails; WARN items are advisory. Missing desktop apps are
+# warnings. The final summary repeats every FAIL and WARN item.
 #
 #   ./verify.sh
 #
@@ -17,6 +18,7 @@ DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 GITHUB_HOST_KEY_FILE="$DOTFILES_DIR/ssh/github-known-hosts"
 fails=0
 warns=0
+issues=""
 
 detect_platform() {
   if [ -n "${DOTFILES_PLATFORM:-}" ]; then
@@ -48,8 +50,8 @@ if [ "$PLATFORM" != "macos" ] && [ "$PLATFORM" != "omarchy" ]; then
 fi
 
 tag_ok()   { printf "  \033[32mOK\033[0m    %s\n" "$1"; }
-tag_warn() { printf "  \033[33mWARN\033[0m  %s\n" "$1"; warns=$((warns+1)); }
-tag_fail() { printf "  \033[31mFAIL\033[0m  %s\n" "$1"; fails=$((fails+1)); }
+tag_warn() { printf "  \033[33mWARN\033[0m  %s\n" "$1"; warns=$((warns+1)); issues+="  WARN  $1"$'\n'; }
+tag_fail() { printf "  \033[31mFAIL\033[0m  %s\n" "$1"; fails=$((fails+1)); issues+="  FAIL  $1"$'\n'; }
 section()  { printf "\n== %s ==\n" "$1"; }
 
 short() { printf '%s' "${1/#$HOME/~}"; }
@@ -134,13 +136,13 @@ if [ "$PLATFORM" = "macos" ]; then
 
   if [ "${1:-}" != --core ]; then
     source "$DOTFILES_DIR/scripts/macos-apps.sh" || exit 1
-    section "Required Mac apps"
+    section "Mac apps"
     check_cmd codex "Codex CLI"
     for app in 1Password "Microsoft Edge Beta" "Windows App" OneDrive Linear "Screens 5"; do
       if mac_app_present "$app"; then
         tag_ok "$app application bundle exists (account setup remains manual)"
       else
-        tag_fail "$app application bundle missing — see the README for app recovery"
+        tag_warn "$app application bundle missing — see the README for app recovery"
       fi
     done
   fi
@@ -246,6 +248,7 @@ else
 fi
 
 section "Result"
+printf '%s' "$issues"
 if [ "$fails" -gt 0 ]; then
   printf "\033[31m%d FAIL\033[0m, %d WARN\n" "$fails" "$warns"
   exit 1

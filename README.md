@@ -171,10 +171,8 @@ For the OneDrive recovery commands, see [app verification and recovery](docs/ope
 Both bootstrap scripts install these Claude plugins:
 
 ```text
-claude-md-management@claude-plugins-official
 compound-engineering@compound-engineering-plugin
 context7@claude-plugins-official
-skill-creator@claude-plugins-official
 superpowers@claude-plugins-official
 atlassian@claude-plugins-official
 linear@claude-plugins-official
@@ -210,12 +208,13 @@ Run the platform-aware health check:
 
 The check validates GitHub authentication, Git ignore wiring, links, and required tools.
 On macOS, `rg`, `pngpaste`, `btop`, and `fastfetch` are required.
+A missing Mac app produces a warning, not a failure. The final summary lists every failure and warning.
 App-bundle checks confirm installation only; sign-in and settings restoration remain manual.
 GitHub checks require network access. A network failure does not establish a credential failure.
 HTTPS checks confirm the expected API identity, `gh` credential helper, and a private Git read.
 Existing machines that select SSH retain the SSH route, trust, and client-authentication checks.
 Legacy plaintext credential storage produces a warning. New bootstrap requires native credential storage.
-Both bootstrap scripts stop when verification fails. The Mac bootstrap also stops if its verifier is unavailable.
+Both bootstrap scripts stop when a required check fails. The Mac bootstrap also stops if its verifier is unavailable.
 
 Run repository checks after script changes:
 
