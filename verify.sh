@@ -216,12 +216,18 @@ if [ -f "$SETTINGS" ]; then
   else
     tag_fail "claude/settings.json is not valid JSON"
   fi
-  # The committed (shared) settings.json must stay portable: no app-injected
-  # hooks and no machine-specific absolute paths.
-  if grep -q '"hooks"' "$SETTINGS"; then
-    tag_warn "committed settings.json contains a \"hooks\" block — likely app-injected (Bartender/claudio); move it to ~/.claude/settings.local.json"
+  # User-level hooks only load from settings.json, never from
+  # ~/.claude/settings.local.json. Allow Rex's hook: it finds rex on PATH and
+  # exits cleanly on machines without it. Warn about any other hook.
+  if jq -e '
+    [.hooks // {} | to_entries[] | .key as $event | .value[]?.hooks[]? |
+      select((($event == "SessionStart") and (.type == "command") and
+        ((.command // "") | test("^/bin/sh -c \u0027rex __internal session-start [A-Za-z0-9= -]*2>/dev/null \\|\\| true\u0027$"))) | not)
+    ] | length == 0
+  ' "$SETTINGS" >/dev/null 2>&1; then
+    tag_ok "shared settings.json contains no unexpected hooks"
   else
-    tag_ok "no machine-specific hooks leaked into committed settings.json"
+    tag_warn "shared settings.json contains an unexpected hook — likely app-injected; review it before committing"
   fi
   if grep -q '/Users/' "$SETTINGS"; then
     tag_warn "committed settings.json contains an absolute /Users/ path — not portable across machines"

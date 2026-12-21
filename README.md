@@ -114,6 +114,9 @@ macOS setup removes retired Bartender hooks from existing local Claude settings.
 It preserves other hooks and permissions. It does not create local settings.
 Bartender remains installed for menu bar management.
 
+The shared Claude settings include the Rex session-start hook. It does nothing on machines without Rex.
+Keep hooks for all projects in `claude/settings.json`. Claude Code does not load `~/.claude/settings.local.json` for every project.
+
 The reviewed [Bartender settings export](bartender/README.md) is ready for manual import. Bootstrap prints the file path and import location.
 
 The reviewed iStat Menus 7 export is stored in [`istat-menus/`](istat-menus/README.md).
