@@ -173,7 +173,6 @@ Both bootstrap scripts install these Claude plugins:
 ```text
 compound-engineering@compound-engineering-plugin
 context7@claude-plugins-official
-superpowers@claude-plugins-official
 atlassian@claude-plugins-official
 linear@claude-plugins-official
 ```

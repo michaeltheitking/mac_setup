@@ -19,6 +19,11 @@ Use separate development checkouts. Do not install production schedules merely b
 
 ## Known gaps and next work
 
+- 2026-12-21: Superpowers is disabled in `claude/settings.json`, and both bootstraps no longer install it.
+  Its always-loaded trigger text and approval steps conflict with the global instructions in `codex/AGENTS.md`.
+  Compound Engineering 3.41.0 covers planning, debugging, review, and worktrees. Existing machines keep the plugin files but load it as disabled.
+  Compound Engineering reports missing `bun` packages. A search of its skills found no runtime use, so the bootstraps do not install `bun`.
+
 - 2026-12-21: `verify.sh` reports missing Mac apps as warnings and repeats all issues in its summary. Required checks still fail.
   OneDrive is intentionally absent on the Mac mini. This supersedes earlier claims that verification requires every app bundle.
   Both bootstraps no longer install the `claude-md-management` or `skill-creator` Claude plugins.
