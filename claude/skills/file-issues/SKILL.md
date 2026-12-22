@@ -81,9 +81,10 @@ Section guidance:
 ## Step 2 — Check for duplicates first
 
 Before creating, search the project for an existing issue covering this
-(`list_issues` with a `query`, or `search`). If a near-duplicate exists, surface it
-and ask whether to comment on / reopen the existing one instead of filing a new
-one. Filing a duplicate is worse than not filing.
+(`list_issues` with a `query`, or `search`). If an existing issue covers the same
+work, reuse it without asking: add the new information to it, and if it is closed,
+reopen it and move it to the backlog. Report which issue you reused. If the overlap
+is only partial, file a new issue and link it with `relatedTo`.
 
 ## Step 3 — Set the metadata
 

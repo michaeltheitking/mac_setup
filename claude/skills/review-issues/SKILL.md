@@ -131,10 +131,10 @@ state (**Done**):
   commands and results), and list any non-blocking residuals.
 - **Residuals keep the issue open — and send it back to Backlog.** If the
   sign-off notes any non-blocking residuals that live in this issue's scope, do
-  NOT move it to Done — post the sign-off, move the issue to the **backlog
-  state**, and say so in the comment ("approved with residuals — moving back to
-  backlog until they're resolved"). Move to Done only when the issue has no
-  residuals, or every residual has been either resolved or explicitly moved to
+  NOT move it to Done — post the sign-off, add each residual to the issue body as
+  an unchecked checkbox, move the issue to the **backlog state**, and say so in
+  the comment ("approved with residuals — moving back to backlog until they're
+  resolved"). Move to Done only when the issue has no residuals, or every residual has been either resolved or explicitly moved to
   its own follow-up issue (linked via `relatedTo`), leaving nothing outstanding
   in this issue's scope. Pure data observations (facts about the user's data,
   not the code) don't count as residuals.
@@ -157,8 +157,9 @@ state (**Done**):
 A residual either keeps its issue open or graduates to its own follow-up issue —
 never both, never neither:
 
-- **Keep open**: if the residual belongs to the reviewed issue's scope, move the
-  issue back to the backlog state (see Step 6) until it's addressed.
+- **Keep open**: if the residual belongs to the reviewed issue's scope, add it to
+  the issue body as an unchecked checkbox and move the issue back to the backlog
+  state (see Step 6) until it's addressed. A comment alone is not enough.
 - **Graduate**: if it's genuinely separate scope (coverage gaps, hardening,
   deferred extensions), file a **new** issue for it, link with `relatedTo`, note
   the disposition in the sign-off comment — then the reviewed issue may close.
@@ -190,7 +191,7 @@ Moving to Done.
 **Sign every comment you author with `--claude`** on its own final line — this
 applies to all comments this skill posts (sign-offs, findings, residual notes), so
 the authorship is always explicit. For a fail verdict, replace the header and body
-with the specific findings and end with the disposition (kept in review / reopened
+with the specific findings and end with the disposition (moved to backlog / reopened
 → backlog) instead of "Moving to Done." (still signed `--claude`).
 
 ## Safety boundaries
