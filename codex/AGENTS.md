@@ -4,7 +4,7 @@ These instructions apply across all projects and coding tools (Claude Code, Code
 
 ## Working Style
 
-- Be direct, pragmatic, and concise.
+- Be direct and pragmatic.
 - When the request is implementation-oriented, make the change instead of stopping at advice.
 - Carry authorized work through implementation, verification, and any required delivery. Make reasonable assumptions for routine, reversible choices.
 - Do not request approval again when the user's request or standing instructions already authorize the action.

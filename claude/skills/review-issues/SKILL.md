@@ -116,8 +116,6 @@ Re-run the checks yourself.
   the change touches shared behavior. Run the project's lint/format check too.
 - Run the full suite at most once per commit, not once per issue. Print only
   failures and the summary line.
-- Don't trust the implementation comment's pass claims — re-run. (A "2 failing
-  tests" claim can really be 13 once you actually run the suite.)
 - **Don't run destructive, irreversible, or production-affecting commands** during
   review. Read-only checks and local smokes are fine; outward-facing actions
   (posting to webhooks, deploying, anything that reaches real people/services)
@@ -206,5 +204,6 @@ with the specific findings and end with the disposition (kept in review / reopen
 
 ## Gotchas
 
-- `save_issue`'s `labels` field replaces the label set — include existing labels
-  when adding one, or you'll wipe them.
+- Tool names in this skill vary by Linear server; use the connected equivalent.
+- Keep existing labels when adding one. If the update tool replaces the label set,
+  pass the full list; if it takes add/remove operations, send only the change.

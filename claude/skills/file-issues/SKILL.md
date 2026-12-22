@@ -95,8 +95,9 @@ one. Filing a duplicate is worse than not filing.
 - **Labels** — reuse the project's existing labels (`list_issue_labels`); match
   type (Bug/Feature/Improvement) and any status labels the project uses. Only
   create a new label (`create_issue_label`) when a clearly-needed one is missing —
-  confirm with the user first. Note: `save_issue`'s `labels` field _replaces_ the
-  set, so pass the full intended list.
+  confirm with the user first. Tool names in this skill vary by Linear server; use
+  the connected equivalent. Check its label semantics: if an update replaces the
+  set, pass the full list; if it takes add/remove operations, send only the change.
 - **Links** — connect the issue: `relatedTo`, `blockedBy` / `blocks`, or
   `parentId` for sub-issues. Reference the source (a review finding, a commit, an
   ADR) in Context.
@@ -131,8 +132,8 @@ pipeline's own control flow — the dispatcher or reviewer entry points. That is
 self-modification of the machinery mid-flight; prefer hand implementation. See
 the project's `AGENTS.md`.
 
-Remember `save_issue`'s `labels` field _replaces_ the set: pass the existing
-labels plus the dispatch label, not the dispatch label alone.
+Keep the issue's existing labels when you add the dispatch label (see the label
+semantics in Step 3).
 
 ## Step 4 — Create and report
 
